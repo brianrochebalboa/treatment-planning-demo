@@ -1,5 +1,5 @@
 {
- "appBaseUrl": "https://brianrochebalboa.github.io",
+ "appBaseUrl": "http://brianrochebalboa.github.io",
  "customAttribute": "data-pendo-id",
  "pages": [
   {
@@ -249,6 +249,69 @@
     }
    ],
    "pendoId": "btn-my-cases"
+  },
+  {
+   "key": "case-open",
+   "name": "Worklist - Open Case",
+   "page": "/treatment-planning-demo#!/worklist",
+   "tag": "a",
+   "classes": [
+    "btn",
+    "case-open"
+   ],
+   "text": "Open",
+   "ancestors": [
+    {
+     "tag": "td",
+     "id": "",
+     "classes": [
+      "num"
+     ]
+    },
+    {
+     "tag": "tr",
+     "id": "",
+     "classes": []
+    },
+    {
+     "tag": "tbody",
+     "id": "worklist-body",
+     "classes": []
+    },
+    {
+     "tag": "table",
+     "id": "worklist-table",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "scroll"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-worklist",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "case-open",
+   "repeated": true
   },
   {
    "key": "tab-overview",

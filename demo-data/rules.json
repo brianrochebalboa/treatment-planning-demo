@@ -87,6 +87,14 @@
       "why": "text inside #view-worklist"
     },
     {
+      "key": "case-open",
+      "name": "Worklist - Open Case",
+      "page": "/treatment-planning-demo#!/worklist",
+      "rule": "#worklist-body a.btn.case-open",
+      "source": "default",
+      "why": "class inside #worklist-body"
+    },
+    {
       "key": "tab-overview",
       "name": "Case Tabs - Overview Tab",
       "page": "*",

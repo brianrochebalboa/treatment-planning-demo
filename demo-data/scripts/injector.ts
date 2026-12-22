@@ -37,15 +37,23 @@ export interface Step {
   /** Get stuck on an element: rage clicks, maybe a help page, maybe giving up. */
   stuck?: { on: string; chance: Split; giveUp: Split; help?: string };
   object?: { type: string; id: string; metadata: Record<string, unknown> };
+  /** PlanHarbor change: repeat a page for the same case. `runs` holds the odds of 1, 2, 3... runs; `again` is an unsuccessful run, `done` the last one. {run} is the run number. */
+  loop?: { runs: { guided: number[]; unguided: number[] }; giveUp: { guided: number; unguided: number }; again: Step[]; done: Step[] };
   /** Run this step only with this probability, or only in guided or unguided sessions. */
   p?: number; only?: 'guided' | 'unguided';
 }
-export interface Journey { id: string; roles: string[]; weight: number; guide?: string; flag?: { key: string; value: boolean }; steps: Step[];
+export interface Journey { id: string; roles: string[]; weight: number; /** PlanHarbor change: only at these accounts. */ accounts?: string[]; guide?: string; flag?: { key: string; value: boolean }; steps: Step[];
   /** Balboa change: an AI assistant conversation at the end of the session (Agent Analytics), with this probability. */
   agent?: { p?: number; turns: [number, number]; react: { positive: number; negative: number } } }
 /** Balboa change: the agent the conversations belong to, and what visitors ask it. */
 export interface AgentStory { agentId: string; models: string[]; url: string; exchanges: { roles?: string[]; prompt: string; response: string; tools: string[]; suggested?: boolean; neg?: boolean }[] }
 export interface Story {
+  /** PlanHarbor change: `send` refuses to run until this is true. */
+  sendEnabled?: boolean;
+  /** PlanHarbor change: words for made-up case ids ({case}), one new id per session. */
+  caseWords?: string[];
+  /** PlanHarbor change: visitor metadata that differs by person, as value: share. */
+  visitorMix?: Record<string, Record<string, number>>;
   story: string; subscriptionId: string; appId: string; seed: string; start: string; days: number; volume?: number;
   population: {
     size: number; idPrefix: string; holdoutPct?: number; visitsPerDay?: [number, number];
@@ -53,7 +61,7 @@ export interface Story {
     roles: { role: string; share: number; metadata?: Record<string, unknown> }[];
   };
   agent?: AgentStory;
-  guides?: { launch: string; items: Record<string, { guideId: string; stepIds: string[] }> };
+  guides?: { launch: string; /** PlanHarbor change: only accounts on these release versions can see guides. */ releases?: string[]; items: Record<string, { guideId: string; stepIds: string[] }> };
   /** The only names that may be sent as track events. */
   trackEvents: string[];
   pace?: { guided: number; unguided: number };
@@ -78,10 +86,11 @@ export function people(story: Story): Person[] {
     const first = pick(r, FIRST), last = pick(r, LAST), id = `${p.idPrefix}${first}-${last}`.toLowerCase();
     if (seen.has(id)) continue;
     seen.add(id);
+    const rm = rng(`${story.seed}:mix:${id}`), mix = Object.fromEntries(Object.entries(story.visitorMix ?? {}).map(([k, m]) => [k, weighted(rm, Object.entries(m), x => x[1])[0]]));
     const account = weighted(r, p.accounts, a => a.share), role = weighted(r, p.roles, x => x.share);
     out.push({
       id, first, last, role: role.role, account, holdout: r() < (p.holdoutPct ?? 0.2),
-      visitor: { firstName: first, lastName: last, full_name: `${first} ${last}`, role: role.role, ...(role.metadata ?? {}), ...(account.flags ?? {}) },
+      visitor: { firstName: first, lastName: last, full_name: `${first} ${last}`, role: role.role, ...(role.metadata ?? {}), ...mix, ...(account.flags ?? {}) },
       accountMeta: { name: account.name, ...(account.metadata ?? {}) },
     });
   }
@@ -92,13 +101,25 @@ const split = (s: Split | undefined, guided: boolean) => s === undefined ? 0 : t
 const fill = (v: unknown, vars: Record<string, string>): unknown =>
   typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, vars)])) : v;
 
+/** PlanHarbor change: turn each loop into plain steps for this session. */
+const expand = (steps: Step[], guided: boolean, r: () => number): Step[] => steps.flatMap(s => {
+  if (!s.loop) return [s];
+  const side = guided ? 'guided' : 'unguided', odds = s.loop.runs[side], runs = 1 + weighted(r, odds.map((w, i) => ({ w, i })), x => x.w).i;
+  const number = (list: Step[], run: number) => list.map(x => x.props ? { ...x, props: Object.fromEntries(Object.entries(x.props).map(([k, v]) => [k, v === '{run}' ? run : v])) } : x);
+  const out: Step[] = [];
+  for (let i = 1; i < runs; i++) out.push(...number(s.loop.again, i));
+  if (runs > 1 && r() < s.loop.giveUp[side]) return [...out, { wait: [1, 2], exit: 1 } as Step];
+  return [...out, ...number(s.loop.done, runs)];
+});
+const allSteps = (steps: Step[]): Step[] => steps.flatMap(s => s.loop ? [...s.loop.again, ...s.loop.done] : [s]);
+
 function planSession(story: Story, base: string, person: Person, j: Journey, guided: boolean, r: () => number, vars: Record<string, string>, agentSeed = ''): { events: Planned[]; completed: boolean } {
   const ev: Planned[] = [], pace = guided ? story.pace?.guided ?? 1 : story.pace?.unguided ?? 1, g = j.guide ? story.guides?.items[j.guide] : undefined;
   let t = 0, path = '/', completed = true;
   const url = () => base + path;
   const click = (key: string, frustration?: FrustrationType[]) => { t += Math.round(1000 + r() * 3000); ev.push({ offsetMs: t, kind: 'click', key, url: url(), frustration }); };
   ev.push({ offsetMs: 0, kind: 'meta', url: url() });
-  for (const s of j.steps) {
+  for (const s of expand(j.steps, guided, r)) {
     if (s.only && (s.only === 'guided') !== guided) continue;
     if (s.p !== undefined && r() >= s.p) continue;
     if (s.load) { path = String(fill(s.load, vars)); ev.push({ offsetMs: t, kind: 'load', url: url(), props: { load_time: Math.round(300 + r() * 1500) } }); t += 400; }
@@ -156,12 +177,13 @@ export function planDay(story: Story, catalog: Catalog, day: number): Session[] 
     const r = rng(`${story.seed}:${day}:${person.id}`);
     const rate = launched && person.account.visitRateAfterLaunch !== undefined ? person.account.visitRateAfterLaunch : person.account.visitRate;
     if (r() > Math.min(1, rate * weekend * (story.volume ?? 1))) continue;
-    const mine = story.journeys.filter(j => j.roles.includes(person.role) && (!j.flag || !!person.account.flags?.[j.flag.key] === j.flag.value));
+    const mine = story.journeys.filter(j => j.roles.includes(person.role) && (!j.accounts || j.accounts.includes(person.account.id)) && (!j.flag || !!person.account.flags?.[j.flag.key] === j.flag.value));
     if (!mine.length) continue;
     const visits = lo + Math.floor(r() * (hi - lo + 1)), clock = { at: r() * 0.2 };
     for (let k = 0; k < visits; k++) {
-      const j = weighted(r, mine, x => x.weight), guided = launched && !person.holdout && !!j.guide;
-      const vars = { doc: `REC-${100000 + day * 2000 + n++}`, visitor: person.id, account: person.account.id, role: person.role, ...Object.fromEntries(Object.entries(story.vars ?? {}).map(([k, list]) => [k, pick(r, list)])) }; // Balboa change: story.vars
+      const j = weighted(r, mine, x => x.weight), canSee = !story.guides?.releases || story.guides.releases.includes(String(person.account.metadata?.release_version)), guided = launched && !person.holdout && canSee && !!j.guide;
+      const w = story.caseWords ?? ['CASE'], g = day * 260 + n;
+      const vars = { case: `${w[g % w.length]}-${10 + Math.floor(g / w.length) % 90}`, doc: `REC-${100000 + day * 2000 + n++}`, visitor: person.id, account: person.account.id, role: person.role, ...Object.fromEntries(Object.entries(story.vars ?? {}).map(([k, list]) => [k, pick(r, list)])) }; // Balboa change: story.vars
       const made = planSession(story, base, person, j, guided, r, vars, `${story.seed}:agent:${day}:${person.id}:${k}`), durationMs = made.events.at(-1)!.offsetMs + 2000;
       // One person's sessions follow each other and never overlap: interleaved attempts would scramble funnels.
       const startFraction = Math.min(0.999, clock.at); clock.at += durationMs / (3 * 3_600_000) + 0.02 + r() * 0.15;
@@ -218,7 +240,7 @@ export const pageMatches = (rule: string, path: string) =>
 export function check(story: Story, catalog: Catalog): string[] {
   const rules = chooseRules(catalog), bad = [...rules.problems], keys = new Set(catalog.elements.map(e => e.key)), attr = catalog.customAttribute ?? 'data-pendo-id';
   const declared = new Set((catalog.trackEvents ?? []).map(t => t.name));
-  for (const j of story.journeys) j.steps.forEach((s, i) => {
+  for (const j of story.journeys) allSteps(j.steps).forEach((s, i) => {
     const at = `${j.id} step ${i + 1}`;
     for (const k of [s.click, s.type, s.stuck?.on].filter(Boolean) as string[]) if (!keys.has(k)) bad.push(`${at}: element "${k}" is not in the catalog`);
     for (const p of [s.load, s.stuck?.help].filter(Boolean) as string[]) { const path = p.replace(/\{\w+\}/g, 'x'); if (!rules.pages.some(r => pageMatches(r.rule, path))) bad.push(`${at}: page "${p}" matches no page rule`); }
@@ -312,7 +334,12 @@ if (process.argv[1]?.endsWith('injector.ts')) {
   console.log('raw events:   ' + ['load', 'click', 'focus', 'change', 'meta', 'object', 'guide', 'agent'].map(k => `${k} ${count[k] ?? 0}`).join(', '));
   console.log('track events: ' + (Object.entries(tracks).map(([k, v]) => `${k} ${v}`).join(', ') || 'none') + `   (designated: ${story.trackEvents.join(', ') || 'none'})`);
   for (const j of story.journeys) for (const g of [false, true]) { const a = sessions.filter(s => s.journey === j.id && s.guided === g); if (a.length) console.log(`journey ${j.id} ${g ? 'guided  ' : 'unguided'}: ${a.length} attempts, ${Math.round(100 * a.filter(s => s.completed).length / a.length)}% complete`); }
+  // PlanHarbor change: runs of the repeated page per case.
+  const runs = (list: Session[]) => { const n = list.map(s => s.events.filter(e => e.kind === 'track' && e.name === 'prior_dose_run').length).filter(Boolean); return n.length ? `${(n.reduce((a, b) => a + b, 0) / n.length).toFixed(2)} runs per case (${n.length} cases)` : 'no cases'; };
+  console.log(`prior-dose check, saw guide: ${runs(sessions.filter(s => s.guided))}; did not see guide: ${runs(sessions.filter(s => !s.guided))}`);
   if (cmd === 'plan') { console.log('\nDry run only. Nothing was sent.'); process.exit(0); }
+  if (story.sendEnabled !== true) { console.error('Sending is locked: story.sendEnabled is not true.'); process.exit(3); }
+  if (story.guides && Date.parse(story.start) + day * DAY >= Date.parse(story.guides.launch) && Object.values(story.guides.items).some(g => !g.guideId || !g.stepIds.length)) { console.error('Guide launch day reached but story.json has no real guide id. Nothing sent.'); process.exit(3); }
   const cfgPath = join(dirname(storyPath), 'config.local.json'), cfg = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, 'utf8')) : {};
   const key: string = cfg.appKey ?? '';
   console.log(`\nTarget app key ends in ...${key.slice(-4)} (${(cfg.blockedAppKeys ?? []).length} blocked keys on file)`);

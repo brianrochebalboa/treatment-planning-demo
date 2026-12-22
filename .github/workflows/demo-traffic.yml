@@ -1,0 +1,57 @@
+# Sending is also locked by "sendEnabled": false in demo-data/story.json.
+# Sends one day of simulated traffic per run, and stops after the last day in demo-data/story.json.
+# Needs: repo secret PENDO_APP_KEY, and repo variable BLOCKED_APP_KEYS (comma-separated keys that must never receive this data).
+name: Demo traffic
+on:
+  # The daily schedule is off until the session date is set. Uncomment to turn it on.
+  # schedule:
+  #   - cron: "17 13 * * *"
+  #   # Backups in case GitHub skips a scheduled run; sent.json makes repeats send nothing.
+  #   - cron: "47 15 * * *"
+  #   - cron: "23 19 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Story day to send (0 = the start date in story.json). Leave blank for today."
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: demo-traffic
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Write local config from the repo secret
+        env:
+          PENDO_APP_KEY: ${{ secrets.PENDO_APP_KEY }}
+          BLOCKED_APP_KEYS: ${{ vars.BLOCKED_APP_KEYS || '036ed65f-4a54-4885-8ed5-5a8dcdfc2c90' }}
+        run: |
+          test -n "$PENDO_APP_KEY" || { echo "PENDO_APP_KEY secret is not set"; exit 1; }
+          grep -qF "$PENDO_APP_KEY" index.html || { echo "PENDO_APP_KEY is not the key this site uses"; exit 1; }
+          node -e 'require("fs").writeFileSync("demo-data/config.local.json", JSON.stringify({appKey: process.env.PENDO_APP_KEY, blockedAppKeys: (process.env.BLOCKED_APP_KEYS||"").split(",").map(k=>k.trim()).filter(Boolean)}))'
+      - name: Check story and catalog
+        working-directory: demo-data
+        run: node --experimental-strip-types scripts/injector.ts check --story story.json --catalog catalog.json
+      - name: Send
+        working-directory: demo-data
+        env:
+          DAY: ${{ github.event.inputs.day }}
+        run: |
+          DAY_ARG=""
+          if [[ "$DAY" =~ ^[0-9]+$ ]]; then DAY_ARG="--day $DAY"; fi
+          node --experimental-strip-types scripts/injector.ts send --story story.json --catalog catalog.json $DAY_ARG --window-hours 3 --yes
+      - name: Save which sessions were sent (prevents duplicates on re-run)
+        run: |
+          rm -f demo-data/config.local.json
+          git config user.name "demo-traffic-bot"
+          git config user.email "demo-traffic-bot@users.noreply.github.com"
+          git add demo-data/state/sent.json 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Record demo traffic sent $(date -u +%F)"; git push; }

@@ -1,0 +1,646 @@
+{
+ "story": "planharbor-demo",
+ "subscriptionId": "demo",
+ "appId": "demo",
+ "sendEnabled": false,
+ "seed": "tp-1",
+ "start": "2026-12-23",
+ "days": 14,
+ "population": {
+  "size": 120,
+  "idPrefix": "tp-",
+  "holdoutPct": 0.2,
+  "visitsPerDay": [
+   1,
+   3
+  ],
+  "accounts": [
+   {
+    "id": "tp-acct-brindlemoor",
+    "name": "Brindlemoor University Hospital",
+    "share": 0.3,
+    "visitRate": 0.8,
+    "metadata": {
+     "hospital_type": "Academic",
+     "region": "Northeast",
+     "release_version": "3.2",
+     "seats_licensed": 60,
+     "demo_environment": "treatment-planning-demo"
+    }
+   },
+   {
+    "id": "tp-acct-quillhaven",
+    "name": "Quillhaven Cancer Center",
+    "share": 0.22,
+    "visitRate": 0.75,
+    "metadata": {
+     "hospital_type": "Cancer center",
+     "region": "West",
+     "release_version": "3.2",
+     "seats_licensed": 45,
+     "demo_environment": "treatment-planning-demo"
+    }
+   },
+   {
+    "id": "tp-acct-osterpoint",
+    "name": "Oster Point Regional",
+    "share": 0.16,
+    "visitRate": 0.65,
+    "metadata": {
+     "hospital_type": "Regional",
+     "region": "Southeast",
+     "release_version": "3.1",
+     "seats_licensed": 30,
+     "demo_environment": "treatment-planning-demo"
+    }
+   },
+   {
+    "id": "tp-acct-fennick",
+    "name": "Fennick Lake Health",
+    "share": 0.1,
+    "visitRate": 0.7,
+    "metadata": {
+     "hospital_type": "Community",
+     "region": "Midwest",
+     "release_version": "3.1",
+     "seats_licensed": 18,
+     "demo_environment": "treatment-planning-demo"
+    }
+   },
+   {
+    "id": "tp-acct-marrowgate",
+    "name": "Marrowgate Medical Center",
+    "share": 0.1,
+    "visitRate": 0.7,
+    "metadata": {
+     "hospital_type": "Regional",
+     "region": "South",
+     "release_version": "3.0",
+     "seats_licensed": 18,
+     "demo_environment": "treatment-planning-demo"
+    }
+   },
+   {
+    "id": "tp-acct-tamsin",
+    "name": "Tamsin Valley Hospital",
+    "share": 0.12,
+    "visitRate": 0.5,
+    "metadata": {
+     "hospital_type": "Community",
+     "region": "West",
+     "release_version": "3.0",
+     "seats_licensed": 22,
+     "demo_environment": "treatment-planning-demo"
+    }
+   }
+  ],
+  "roles": [
+   {
+    "role": "Dosimetrist",
+    "share": 0.45,
+    "metadata": {
+     "demo_environment": "treatment-planning-demo"
+    }
+   },
+   {
+    "role": "Physicist",
+    "share": 0.3,
+    "metadata": {
+     "demo_environment": "treatment-planning-demo"
+    }
+   },
+   {
+    "role": "Oncologist",
+    "share": 0.25,
+    "metadata": {
+     "demo_environment": "treatment-planning-demo"
+    }
+   }
+  ]
+ },
+ "visitorMix": {
+  "experience_level": {
+   "New": 0.25,
+   "Experienced": 0.75
+  }
+ },
+ "caseWords": [
+  "KITE",
+  "MAPLE",
+  "PEBBLE",
+  "LANTERN",
+  "CEDAR",
+  "COMET",
+  "WILLOW",
+  "ANCHOR",
+  "MEADOW",
+  "COPPER",
+  "SPARROW",
+  "THIMBLE",
+  "PUMPKIN",
+  "TEAPOT",
+  "VELVET",
+  "CANOE",
+  "BISCUIT",
+  "MARBLE",
+  "FALCON",
+  "GINGER",
+  "LADDER",
+  "MITTEN",
+  "NUTMEG",
+  "ORCHID",
+  "PADDLE",
+  "QUARTZ",
+  "RIBBON",
+  "SADDLE",
+  "TULIP",
+  "UMBRELLA",
+  "VIOLET",
+  "WALNUT",
+  "YARROW",
+  "ZEPHYR",
+  "ACORN",
+  "BUTTON",
+  "CLOVER",
+  "DOMINO",
+  "EMBER",
+  "FIDDLE",
+  "GOBLET",
+  "HAMMOCK",
+  "IVORY",
+  "JIGSAW",
+  "KETTLE",
+  "LOCKET",
+  "MUFFIN",
+  "NAPKIN"
+ ],
+ "guides": {
+  "launch": "2026-12-30",
+  "releases": [
+   "3.1",
+   "3.2"
+  ],
+  "items": {
+   "prior-dose-tip": {
+    "guideId": "",
+    "stepIds": []
+   }
+  }
+ },
+ "trackEvents": [
+  "prior_dose_run"
+ ],
+ "pace": {
+  "guided": 0.8,
+  "unguided": 1.2
+ },
+ "keepGapsSeconds": 20,
+ "journeys": [
+  {
+   "id": "PRIOR_DOSE_CHECK",
+   "roles": [
+    "Dosimetrist",
+    "Physicist"
+   ],
+   "weight": 4,
+   "guide": "prior-dose-tip",
+   "steps": [
+    {
+     "load": "/treatment-planning-demo#!/worklist"
+    },
+    {
+     "wait": [
+      5,
+      25
+     ]
+    },
+    {
+     "click": "case-open"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}"
+    },
+    {
+     "wait": [
+      4,
+      15
+     ]
+    },
+    {
+     "click": "tab-prior-dose"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}/prior-dose"
+    },
+    {
+     "guide": 0
+    },
+    {
+     "loop": {
+      "runs": {
+       "guided": [
+        0.64,
+        0.25,
+        0.08,
+        0.03
+       ],
+       "unguided": [
+        0.08,
+        0.18,
+        0.27,
+        0.24,
+        0.14,
+        0.09
+       ]
+      },
+      "giveUp": {
+       "guided": 0.03,
+       "unguided": 0.18
+      },
+      "again": [
+       {
+        "type": "select-detail",
+        "p": 0.3
+       },
+       {
+        "type": "select-alignment",
+        "p": 0.25
+       },
+       {
+        "wait": [
+         5,
+         20
+        ]
+       },
+       {
+        "click": "btn-run-check"
+       },
+       {
+        "load": "/treatment-planning-demo#!/case/{case}/prior-dose/results"
+       },
+       {
+        "track": "prior_dose_run",
+        "props": {
+         "case_id": "{case}",
+         "run_number": "{run}",
+         "result": "Incomplete"
+        }
+       },
+       {
+        "wait": [
+         4,
+         15
+        ]
+       },
+       {
+        "click": "btn-accept-results",
+        "p": 0.25
+       },
+       {
+        "click": "btn-back-to-setup"
+       },
+       {
+        "load": "/treatment-planning-demo#!/case/{case}/prior-dose"
+       }
+      ],
+      "done": [
+       {
+        "wait": [
+         3,
+         12
+        ]
+       },
+       {
+        "click": "btn-advanced-settings"
+       },
+       {
+        "click": "chk-include-prior"
+       },
+       {
+        "click": "btn-run-check"
+       },
+       {
+        "load": "/treatment-planning-demo#!/case/{case}/prior-dose/results"
+       },
+       {
+        "track": "prior_dose_run",
+        "props": {
+         "case_id": "{case}",
+         "run_number": "{run}",
+         "result": "Complete"
+        }
+       },
+       {
+        "wait": [
+         8,
+         30
+        ]
+       },
+       {
+        "click": "btn-export-summary",
+        "p": 0.15
+       },
+       {
+        "click": "btn-accept-results"
+       },
+       {
+        "load": "/treatment-planning-demo#!/case/{case}/compare"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PREPARE_CASE",
+   "roles": [
+    "Dosimetrist"
+   ],
+   "weight": 2,
+   "steps": [
+    {
+     "load": "/treatment-planning-demo#!/worklist"
+    },
+    {
+     "wait": [
+      5,
+      25
+     ]
+    },
+    {
+     "click": "case-open"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}"
+    },
+    {
+     "wait": [
+      4,
+      15
+     ]
+    },
+    {
+     "stuck": {
+      "on": "btn-continue-case",
+      "chance": 0.35,
+      "giveUp": 0.25
+     }
+    },
+    {
+     "type": "select-template"
+    },
+    {
+     "click": "chk-images-reviewed",
+     "p": 0.8
+    },
+    {
+     "click": "btn-continue-case"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}/prior-dose"
+    }
+   ]
+  },
+  {
+   "id": "COMPARE_PLANS",
+   "roles": [
+    "Dosimetrist",
+    "Oncologist"
+   ],
+   "weight": 2,
+   "steps": [
+    {
+     "load": "/treatment-planning-demo#!/worklist"
+    },
+    {
+     "wait": [
+      5,
+      25
+     ]
+    },
+    {
+     "click": "case-open"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}"
+    },
+    {
+     "wait": [
+      4,
+      15
+     ]
+    },
+    {
+     "click": "tab-compare"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}/compare"
+    },
+    {
+     "wait": [
+      15,
+      50
+     ]
+    },
+    {
+     "click": "btn-choose-plan-a",
+     "p": 0.55
+    },
+    {
+     "click": "btn-choose-plan-b",
+     "p": 0.5
+    },
+    {
+     "stuck": {
+      "on": "btn-save-choice",
+      "chance": 0.3,
+      "giveUp": 0.2
+     }
+    },
+    {
+     "type": "select-choice-reason"
+    },
+    {
+     "click": "btn-save-choice"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}/approval"
+    }
+   ]
+  },
+  {
+   "id": "APPROVE_PLAN",
+   "roles": [
+    "Oncologist"
+   ],
+   "weight": 4,
+   "steps": [
+    {
+     "load": "/treatment-planning-demo#!/worklist"
+    },
+    {
+     "wait": [
+      5,
+      25
+     ]
+    },
+    {
+     "click": "case-open"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}"
+    },
+    {
+     "wait": [
+      4,
+      15
+     ]
+    },
+    {
+     "click": "tab-approval"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}/approval"
+    },
+    {
+     "wait": [
+      10,
+      40
+     ]
+    },
+    {
+     "stuck": {
+      "on": "btn-approve-plan",
+      "chance": 0.4,
+      "giveUp": 0.25
+     }
+    },
+    {
+     "click": "btn-open-checklist"
+    },
+    {
+     "click": "chk-prior-reviewed"
+    },
+    {
+     "click": "chk-plan-reviewed"
+    },
+    {
+     "click": "btn-approve-plan"
+    }
+   ]
+  },
+  {
+   "id": "MANUAL_ALIGNMENT",
+   "roles": [
+    "Physicist"
+   ],
+   "accounts": [
+    "tp-acct-fennick",
+    "tp-acct-marrowgate"
+   ],
+   "weight": 12,
+   "steps": [
+    {
+     "load": "/treatment-planning-demo#!/worklist"
+    },
+    {
+     "wait": [
+      5,
+      25
+     ]
+    },
+    {
+     "click": "case-open"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}"
+    },
+    {
+     "wait": [
+      4,
+      15
+     ]
+    },
+    {
+     "click": "tab-prior-dose"
+    },
+    {
+     "load": "/treatment-planning-demo#!/case/{case}/prior-dose"
+    },
+    {
+     "wait": [
+      5,
+      15
+     ]
+    },
+    {
+     "click": "btn-manual-alignment"
+    },
+    {
+     "type": "range-shift"
+    },
+    {
+     "wait": [
+      10,
+      40
+     ]
+    },
+    {
+     "click": "btn-apply-alignment"
+    },
+    {
+     "click": "nav-worklist"
+    },
+    {
+     "load": "/treatment-planning-demo#!/worklist"
+    }
+   ]
+  },
+  {
+   "id": "WORKLIST_REVIEW",
+   "roles": [
+    "Dosimetrist",
+    "Physicist",
+    "Oncologist"
+   ],
+   "weight": 2,
+   "steps": [
+    {
+     "load": "/treatment-planning-demo#!/worklist"
+    },
+    {
+     "wait": [
+      10,
+      40
+     ]
+    },
+    {
+     "type": "filter-status",
+     "p": 0.5
+    },
+    {
+     "type": "search-case",
+     "p": 0.35
+    },
+    {
+     "click": "btn-my-cases",
+     "p": 0.4
+    },
+    {
+     "click": "btn-refresh-worklist",
+     "p": 0.3
+    },
+    {
+     "wait": [
+      5,
+      20
+     ]
+    },
+    {
+     "click": "nav-help",
+     "p": 0.12
+    }
+   ]
+  }
+ ]
+}

@@ -21,7 +21,7 @@ JS = """() => [...document.querySelectorAll('[data-pendo-id]')].map(e => { const
  return {pid:e.dataset.pendoId, view:(e.closest('.view')||{dataset:{}}).dataset.view||null, tag:e.tagName.toLowerCase(), id:e.id, classes:cls(e), text:['select','input'].includes(e.tagName.toLowerCase())?'':e.textContent.trim(), attrs, ancestors:up}; })"""
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); g = b.new_page(); g.route('**/*pendo.io/**', lambda r: r.abort())
-    g.goto(ROOT + '#' + C); raw = g.evaluate(JS); b.close()
+    g.goto(ROOT + '#/worklist'); raw = g.evaluate(JS); g.goto(ROOT + '#' + C); g.wait_for_selector('#view-overview.on'); raw += g.evaluate(JS); b.close()
 seen, els = set(), []
 for e in raw:
     k = e.pop('pid'); view = e.pop('view')
@@ -31,6 +31,6 @@ for e in raw:
     area = AREA.get(view) or ('Case Tabs' if k.startswith('tab-') else 'Header')
     e = {kk: v for kk, v in e.items() if v}
     els.append({'key': k, 'name': f'{area} - {NAMES[k]}', 'page': B + page if view else '*', **e, 'pendoId': k, **({'repeated': True} if k == 'case-open' else {})})
-json.dump({'appBaseUrl': 'https://brianrochebalboa.github.io', 'customAttribute': 'data-pendo-id', 'pages': [{'name': n, 'path': B + t} for n, _, t in PAGES], 'elements': els,
+json.dump({'appBaseUrl': 'http://brianrochebalboa.github.io', 'customAttribute': 'data-pendo-id', 'pages': [{'name': n, 'path': B + t} for n, _, t in PAGES], 'elements': els,
            'trackEvents': [{'name': 'prior_dose_run', 'props': ['case_id', 'run_number', 'result']}]}, open('catalog.json', 'w'), indent=1)
 print(len(els), 'elements')
