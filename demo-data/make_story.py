@@ -1,6 +1,6 @@
 """Writes story.json. All hospitals, people and cases are invented. LAUNCH can move until it arrives. No guide effect is simulated until GUIDE has real ids."""
 import json
-START, DAYS, LAUNCH, SEND_ENABLED = '2026-12-22', 31, '2026-12-30', True  # last day 2027-01-21
+START, DAYS, LAUNCH, SEND_ENABLED = '2026-12-21', 32, '2026-12-30', True  # last day 2027-01-21
 QUIET_DAYS = ['2026-12-24', '2026-12-25', '2027-01-01']
 GUIDE = {'guideId': '', 'stepIds': []}  # real ids from Pendo, needed before LAUNCH
 B = '/treatment-planning-demo#!'; W = B+'/worklist'; O = B+'/case/{case}'; P = O+'/prior-dose'; R = P+'/results'; CMP = O+'/compare'; A = O+'/approval'; HELP = B+'/help'
