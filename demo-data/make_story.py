@@ -1,6 +1,7 @@
-"""Writes story.json. All hospitals, people and cases are invented. Set START, DAYS and LAUNCH from the session date, then SEND_ENABLED."""
+"""Writes story.json. All hospitals, people and cases are invented. LAUNCH can move until it arrives. No guide effect is simulated until GUIDE has real ids."""
 import json
-START, DAYS, LAUNCH, SEND_ENABLED = '2026-12-23', 14, '2026-12-30', False  # placeholder dates
+START, DAYS, LAUNCH, SEND_ENABLED = '2026-12-22', 31, '2026-12-30', True  # last day 2027-01-21
+QUIET_DAYS = ['2026-12-24', '2026-12-25', '2027-01-01']
 GUIDE = {'guideId': '', 'stepIds': []}  # real ids from Pendo, needed before LAUNCH
 B = '/treatment-planning-demo#!'; W = B+'/worklist'; O = B+'/case/{case}'; P = O+'/prior-dose'; R = P+'/results'; CMP = O+'/compare'; A = O+'/approval'; HELP = B+'/help'
 ENV = {'demo_environment': 'treatment-planning-demo'}
@@ -27,8 +28,8 @@ journeys = [
  {'id': 'MANUAL_ALIGNMENT', 'roles': [PH], 'accounts': ['tp-acct-fennick', 'tp-acct-marrowgate'], 'weight': 12, 'steps': OPEN+[C('tab-prior-dose'), L(P), wt(5, 15), C('btn-manual-alignment'), T('range-shift'), wt(10, 40), C('btn-apply-alignment'), C('nav-worklist'), L(W)]},
  {'id': 'WORKLIST_REVIEW', 'roles': [D, PH, ON], 'weight': 2, 'steps': [L(W), wt(10, 40), T('filter-status', p=.5), T('search-case', p=.35), C('btn-my-cases', p=.4), C('btn-refresh-worklist', p=.3), wt(5, 20), C('nav-help', p=.12)]},
 ]
-words = 'KITE MAPLE PEBBLE LANTERN CEDAR COMET WILLOW ANCHOR MEADOW COPPER SPARROW THIMBLE PUMPKIN TEAPOT VELVET CANOE BISCUIT MARBLE FALCON GINGER LADDER MITTEN NUTMEG ORCHID PADDLE QUARTZ RIBBON SADDLE TULIP UMBRELLA VIOLET WALNUT YARROW ZEPHYR ACORN BUTTON CLOVER DOMINO EMBER FIDDLE GOBLET HAMMOCK IVORY JIGSAW KETTLE LOCKET MUFFIN NAPKIN'.split()
-json.dump({'story': 'planharbor-demo', 'subscriptionId': 'demo', 'appId': 'demo', 'sendEnabled': SEND_ENABLED, 'seed': 'tp-1', 'start': START, 'days': DAYS,
+words = 'KITE MAPLE PEBBLE LANTERN CEDAR COMET WILLOW ANCHOR MEADOW COPPER SPARROW THIMBLE PUMPKIN TEAPOT VELVET CANOE BISCUIT MARBLE FALCON GINGER LADDER MITTEN NUTMEG ORCHID PADDLE QUARTZ RIBBON SADDLE TULIP UMBRELLA VIOLET WALNUT YARROW ZEPHYR ACORN BUTTON CLOVER DOMINO EMBER FIDDLE GOBLET HAMMOCK IVORY JIGSAW KETTLE LOCKET MUFFIN NAPKIN OTTER PARSNIP QUILL RADISH SEQUIN TROWEL URCHIN VIOLIN WAFFLE YOGURT ZIPPER ALMOND BADGER CARROT DAHLIA EASEL FERRY GAZEBO HELMET ICICLE JASMINE KAYAK LEMON MAGNET NOODLE OLIVE PILLOW QUIVER RAFT SPOON TRUMPET UKULELE VASE WAGON YOYO ZINNIA APRON BUCKET CACTUS DRUM EAGLE FEATHER GUITAR HAZEL IGLOO JACKET KOALA LILAC MOSAIC NICKEL ONYX PRETZEL ROCKET STAPLER TURNIP VALLEY WHISTLE CRAYON DOORBELL PINECONE SAILBOAT SNOWMAN TOASTER'.split()
+json.dump({'story': 'planharbor-demo', 'subscriptionId': 'demo', 'appId': 'demo', 'sendEnabled': SEND_ENABLED, 'quietDays': QUIET_DAYS, 'seed': 'tp-1', 'start': START, 'days': DAYS,
  'population': {'size': 120, 'idPrefix': 'tp-', 'holdoutPct': .2, 'visitsPerDay': [1, 3], 'accounts': accounts, 'roles': [{'role': D, 'share': .45, 'metadata': ENV}, {'role': PH, 'share': .30, 'metadata': ENV}, {'role': ON, 'share': .25, 'metadata': ENV}]},
  'visitorMix': {'experience_level': {'New': .25, 'Experienced': .75}}, 'caseWords': words, 'guides': {'launch': LAUNCH, 'releases': ['3.1', '3.2'], 'items': {'prior-dose-tip': GUIDE}},
  'trackEvents': ['prior_dose_run'], 'pace': {'guided': .8, 'unguided': 1.2}, 'keepGapsSeconds': 20, 'journeys': journeys}, open('story.json', 'w'), indent=1)

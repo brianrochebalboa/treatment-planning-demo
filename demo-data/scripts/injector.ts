@@ -50,6 +50,8 @@ export interface AgentStory { agentId: string; models: string[]; url: string; ex
 export interface Story {
   /** PlanHarbor change: `send` refuses to run until this is true. */
   sendEnabled?: boolean;
+  /** PlanHarbor change: holidays, sent at weekend volume. */
+  quietDays?: string[];
   /** PlanHarbor change: words for made-up case ids ({case}), one new id per session. */
   caseWords?: string[];
   /** PlanHarbor change: visitor metadata that differs by person, as value: share. */
@@ -169,8 +171,8 @@ function planSession(story: Story, base: string, person: Person, j: Journey, gui
 
 /** Every session of one simulated day. The same (seed, day) always gives the same plan. */
 export function planDay(story: Story, catalog: Catalog, day: number): Session[] {
-  const date = Date.parse(story.start) + day * DAY, launch = story.guides?.launch ? Date.parse(story.guides.launch) : Infinity, launched = date >= launch;
-  const weekend = [0, 6].includes(new Date(date).getUTCDay()) ? 0.15 : 1, base = catalog.appBaseUrl.replace(/\/$/, ''), out: Session[] = [];
+  const date = Date.parse(story.start) + day * DAY, launch = story.guides?.launch ? Date.parse(story.guides.launch) : Infinity, ready = Object.values(story.guides?.items ?? {}).every(g => g.guideId && g.stepIds.length), launched = date >= launch && ready; // PlanHarbor change: no guide effect without a real guide
+  const weekend = [0, 6].includes(new Date(date).getUTCDay()) || story.quietDays?.includes(new Date(date).toISOString().slice(0, 10)) ? 0.15 : 1, base = catalog.appBaseUrl.replace(/\/$/, ''), out: Session[] = [];
   const [lo, hi] = story.population.visitsPerDay ?? [1, 3];
   let n = 0;
   for (const person of people(story)) {
@@ -182,7 +184,7 @@ export function planDay(story: Story, catalog: Catalog, day: number): Session[] 
     const visits = lo + Math.floor(r() * (hi - lo + 1)), clock = { at: r() * 0.2 };
     for (let k = 0; k < visits; k++) {
       const j = weighted(r, mine, x => x.weight), canSee = !story.guides?.releases || story.guides.releases.includes(String(person.account.metadata?.release_version)), guided = launched && !person.holdout && canSee && !!j.guide;
-      const w = story.caseWords ?? ['CASE'], g = day * 260 + n;
+      const w = story.caseWords ?? ['CASE'], g = day * 220 + n;
       const vars = { case: `${w[g % w.length]}-${10 + Math.floor(g / w.length) % 90}`, doc: `REC-${100000 + day * 2000 + n++}`, visitor: person.id, account: person.account.id, role: person.role, ...Object.fromEntries(Object.entries(story.vars ?? {}).map(([k, list]) => [k, pick(r, list)])) }; // Balboa change: story.vars
       const made = planSession(story, base, person, j, guided, r, vars, `${story.seed}:agent:${day}:${person.id}:${k}`), durationMs = made.events.at(-1)!.offsetMs + 2000;
       // One person's sessions follow each other and never overlap: interleaved attempts would scramble funnels.
@@ -339,7 +341,6 @@ if (process.argv[1]?.endsWith('injector.ts')) {
   console.log(`prior-dose check, saw guide: ${runs(sessions.filter(s => s.guided))}; did not see guide: ${runs(sessions.filter(s => !s.guided))}`);
   if (cmd === 'plan') { console.log('\nDry run only. Nothing was sent.'); process.exit(0); }
   if (story.sendEnabled !== true) { console.error('Sending is locked: story.sendEnabled is not true.'); process.exit(3); }
-  if (story.guides && Date.parse(story.start) + day * DAY >= Date.parse(story.guides.launch) && Object.values(story.guides.items).some(g => !g.guideId || !g.stepIds.length)) { console.error('Guide launch day reached but story.json has no real guide id. Nothing sent.'); process.exit(3); }
   const cfgPath = join(dirname(storyPath), 'config.local.json'), cfg = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, 'utf8')) : {};
   const key: string = cfg.appKey ?? '';
   console.log(`\nTarget app key ends in ...${key.slice(-4)} (${(cfg.blockedAppKeys ?? []).length} blocked keys on file)`);

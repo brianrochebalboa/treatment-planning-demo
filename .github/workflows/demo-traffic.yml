@@ -1,14 +1,13 @@
-# Sending is also locked by "sendEnabled": false in demo-data/story.json.
+# To stop all sending, set "sendEnabled": false in demo-data/story.json. Without the PENDO_APP_KEY secret nothing is sent.
 # Sends one day of simulated traffic per run, and stops after the last day in demo-data/story.json.
 # Needs: repo secret PENDO_APP_KEY, and repo variable BLOCKED_APP_KEYS (comma-separated keys that must never receive this data).
 name: Demo traffic
 on:
-  # The daily schedule is off until the session date is set. Uncomment to turn it on.
-  # schedule:
-  #   - cron: "17 13 * * *"
-  #   # Backups in case GitHub skips a scheduled run; sent.json makes repeats send nothing.
-  #   - cron: "47 15 * * *"
-  #   - cron: "23 19 * * *"
+  schedule:
+    # 5:17am PT, with backups in case GitHub skips a run. sent.json makes repeats send nothing.
+    - cron: "17 13 * * *"
+    - cron: "47 15 * * *"
+    - cron: "23 19 * * *"
   workflow_dispatch:
     inputs:
       day:
