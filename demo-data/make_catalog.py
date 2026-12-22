@@ -31,6 +31,6 @@ for e in raw:
     area = AREA.get(view) or ('Case Tabs' if k.startswith('tab-') else 'Header')
     e = {kk: v for kk, v in e.items() if v}
     els.append({'key': k, 'name': f'{area} - {NAMES[k]}', 'page': B + page if view else '*', **e, 'pendoId': k, **({'repeated': True} if k == 'case-open' else {})})
-json.dump({'appBaseUrl': 'http://brianrochebalboa.github.io', 'customAttribute': 'data-pendo-id', 'pages': [{'name': n, 'path': B + t} for n, _, t in PAGES], 'elements': els,
+json.dump({'appBaseUrl': 'https://brianrochebalboa.github.io', 'customAttribute': 'data-pendo-id', 'pages': [{'name': n, 'path': B + t} for n, _, t in PAGES], 'elements': els,
            'trackEvents': [{'name': 'prior_dose_run', 'props': ['case_id', 'run_number', 'result']}]}, open('catalog.json', 'w'), indent=1)
 print(len(els), 'elements')
