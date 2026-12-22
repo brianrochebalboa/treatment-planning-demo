@@ -37,8 +37,10 @@ p{margin:0 0 10px}.muted{color:var(--muted)}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:20px;margin-bottom:16px}
 .cols{display:grid;grid-template-columns:3fr 2fr;gap:16px}.half{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
-.tiles .card{margin:0;padding:14px 18px}.tiles b{display:block;font-size:26px;font-weight:600;line-height:1.2}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.tiles .card{margin:0}.ring{display:flex;align-items:center;gap:20px}.ring svg{width:112px;flex:none}.key{display:grid;gap:5px;font-size:13px}.key span{display:flex;align-items:center;gap:8px}.key i{width:10px;height:10px;border-radius:50%;flex:none}.key b{min-width:14px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:112px}.bars div{flex:1;text-align:center;font-size:12px;color:var(--muted)}.bars i{display:block;background:var(--blue);margin:3px 0 5px}.bars b{color:var(--ink)}
+.scan{background:#0B0C0E;display:block;width:100%;height:auto}.scans{display:grid;gap:8px;margin-top:16px}.plan .scan{margin-bottom:16px}.dark{background:#0B0C0E;padding:6px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tools input,.tools select,.field select{border:1px solid #B9B9C2;border-radius:3px;padding:7px 9px;background:#fff}
 .field{display:block;margin-bottom:14px}.field span{display:block;margin-bottom:4px}.field select{width:100%}
@@ -67,7 +69,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0}dt{color:va
 svg.dvh{width:100%;height:auto;display:block}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 26px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
-@media(max-width:800px){.cols,.half{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.who{margin-left:0;flex-wrap:wrap}main{padding:16px}}
+@media(max-width:800px){.cols,.half{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.who{margin-left:0;flex-wrap:wrap}main{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -126,21 +128,21 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 26px}
     <div class="fold" id="manual-alignment"><button id="btn-manual-alignment" data-pendo-id="btn-manual-alignment" aria-expanded="false" aria-controls="manual-panel">Manual alignment (legacy tool)</button>
       <div id="manual-panel" hidden><p class="muted">Nudge the earlier images to line up with the new ones.</p><label class="field"><span>Shift: <b id="shift-value">0 mm</b></span><input type="range" id="range-shift" name="shift" data-pendo-id="range-shift" min="-10" max="10" value="0" style="width:100%;accent-color:#D07628"></label><button class="btn" id="btn-apply-alignment" data-pendo-id="btn-apply-alignment">Apply alignment</button></div></div>
     <div class="acts"><button class="btn primary" id="btn-run-check" data-pendo-id="btn-run-check">Run check</button><span class="muted" id="run-status" role="status"></span></div>
-  </div><div class="card"><h2>Prior courses on file</h2><table id="prior-table"><thead><tr><th>Course</th><th>Site</th><th class="num">Dose units</th></tr></thead><tbody id="prior-body"></tbody></table></div></div>
+  </div><div class="card"><h2>Prior courses on file</h2><table id="prior-table"><thead><tr><th>Course</th><th>Site</th><th class="num">Dose units</th></tr></thead><tbody id="prior-body"></tbody></table><div class="scans" id="prior-scans"></div></div></div>
 </section>
 
 <section class="view" id="view-results" data-view="results">
   <div class="note" id="result-note" role="status"></div>
   <div class="cols"><div class="card"><h2>Totals by structure (simulated)</h2><div class="scroll"><table id="result-table"><thead><tr><th>Structure</th><th class="num">New plan</th><th class="num">Prior</th><th class="num">Total</th><th>Status</th></tr></thead><tbody id="result-body"></tbody></table></div>
     <div class="acts"><button class="btn primary" id="btn-accept-results" data-pendo-id="btn-accept-results">Accept and compare plans</button><button class="btn" id="btn-back-to-setup" data-pendo-id="btn-back-to-setup">Back to setup</button><button class="btn" id="btn-export-summary" data-pendo-id="btn-export-summary">Export summary</button></div><div class="msg" id="result-msg" role="status"></div>
-  </div><div class="card"><h2>Runs for this case</h2><table id="run-table"><thead><tr><th>Run</th><th>Result</th></tr></thead><tbody id="run-body"></tbody></table></div></div>
+  </div><div class="card"><h2>Runs for this case</h2><table id="run-table"><thead><tr><th>Run</th><th>Result</th></tr></thead><tbody id="run-body"></tbody></table><div class="scans" id="result-scans"></div></div></div>
 </section>
 
 <section class="view" id="view-compare" data-view="compare">
-  <div class="card"><h2>Dose and volume, target structure (simulated)</h2><svg class="dvh" id="dvh-chart" viewBox="0 0 900 250" role="img" aria-label="Simulated curves for plan A and plan B"></svg></div>
+  <div class="card"><h2>Dose and volume, target structure (simulated)</h2><div class="dark"><svg class="dvh" id="dvh-chart" viewBox="0 0 900 250" role="img" aria-label="Simulated curves for plan A and plan B"></svg></div></div>
   <div class="half">
-    <div class="card plan" id="plan-a"><h2>Plan A</h2><dl><dt>Coverage</dt><dd>96%</dd><dt>Total units</dt><dd>612</dd><dt>Beam time</dt><dd>4.2 min</dd></dl><div class="acts"><button class="btn" id="btn-choose-plan-a" data-pendo-id="btn-choose-plan-a">Choose plan A</button></div></div>
-    <div class="card plan" id="plan-b"><h2>Plan B</h2><dl><dt>Coverage</dt><dd>94%</dd><dt>Total units</dt><dd>548</dd><dt>Beam time</dt><dd>3.1 min</dd></dl><div class="acts"><button class="btn" id="btn-choose-plan-b" data-pendo-id="btn-choose-plan-b">Choose plan B</button></div></div>
+    <div class="card plan" id="plan-a"><div id="scan-a"></div><h2>Plan A</h2><dl><dt>Coverage</dt><dd>96%</dd><dt>Total units</dt><dd>612</dd><dt>Beam time</dt><dd>4.2 min</dd></dl><div class="acts"><button class="btn" id="btn-choose-plan-a" data-pendo-id="btn-choose-plan-a">Choose plan A</button></div></div>
+    <div class="card plan" id="plan-b"><div id="scan-b"></div><h2>Plan B</h2><dl><dt>Coverage</dt><dd>94%</dd><dt>Total units</dt><dd>548</dd><dt>Beam time</dt><dd>3.1 min</dd></dl><div class="acts"><button class="btn" id="btn-choose-plan-b" data-pendo-id="btn-choose-plan-b">Choose plan B</button></div></div>
   </div>
   <div class="card"><label class="field" style="max-width:360px"><span>Reason for choice</span><select id="select-choice-reason" data-pendo-id="select-choice-reason"><option value="">Not selected</option><option>Better coverage</option><option>Lower totals</option><option>Shorter beam time</option></select></label>
     <div class="acts"><button class="btn primary" id="btn-save-choice" data-pendo-id="btn-save-choice">Save choice</button><span class="msg" id="compare-msg" role="status"></span></div></div>
@@ -201,7 +203,10 @@ const SITES=['Site 1','Site 2','Site 3','Site 4'], DUE=['Today','Tomorrow','In 2
 let cases;
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function getCase(id){ if(!cases[id]){const h=hash(id);cases[id]={id,site:SITES[h%4],due:DUE[(h>>>3)%4],prior:20+h%25,mine:h%2===0,stage:'New',template:'',images:false,include:false,runs:[],plan:'',reason:'',log:['Case created']};} return cases[id]; }
-function reset(){ cases={}; SEED.forEach((id,i)=>{getCase(id).stage=['New','New','In planning','New','Ready for review','In planning','New','Approved','In planning','Ready for review'][i];}); }
+function reset(){ cases={}; SEED.forEach((id,i)=>{const c=getCase(id);c.stage=['New','New','In planning','New','Ready for review','In planning','New','Approved','In planning','Ready for review'][i];
+ if(c.stage!=='New'){c.template='Standard template A';c.images=true;c.runs=i===5?['Incomplete']:[];}
+ if(['Ready for review','Approved'].includes(c.stage)){c.include=true;c.runs=['Incomplete','Complete'];c.plan='B';c.reason='Lower totals';c.log.push('Prior-dose check run 2: Complete','Plan B chosen: Lower totals');}
+ if(c.stage==='Approved')c.log.push('Plan approved');}); }
 reset();
 let cur=null,mine=false,timer=0;
 const STAGE={'New':'go','In planning':'wait','Ready for review':'','Approved':'ok'};
@@ -213,29 +218,44 @@ const able=(id,ok)=>$(id).setAttribute('aria-disabled',String(!ok)), isOff=id=>$
 const fold=(btn,panel,open)=>{$(btn).setAttribute('aria-expanded',String(open));$(panel).hidden=!open;};
 const flip=(btn,panel)=>fold(btn,panel,$(panel).hidden);
 
+/* ---------- Drawings: abstract shapes made in code, not medical images ---------- */
+let sid=0;
+function scan(label,h,wash){ const k='s'+(++sid),x=150+h%34,y=98+h%20,rx=112+h%12;
+ const spot=(cx,cy,r,o)=>['#2073A5','#098048','#D07628','#AA272C'].map((c,i)=>`<ellipse cx="${cx}" cy="${cy}" rx="${r*(1-i*.23)}" ry="${r*(.78-i*.18)}" fill="${c}" opacity="${o}"/>`).join('');
+ return `<svg class="scan" viewBox="0 0 320 200" role="img" aria-label="${label}, simulated drawing"><defs><filter id="${k}n"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${h%90}"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  .5 0 0 0 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="${k}b"><feGaussianBlur stdDeviation="3.500"/></filter></defs>
+ <ellipse cx="160" cy="102" rx="${rx}" ry="78" fill="#8B8D92"/><ellipse cx="160" cy="102" rx="${rx-7}" ry="71" fill="#4E5055"/><ellipse cx="112" cy="94" rx="31" ry="37" fill="#26272B"/><ellipse cx="208" cy="94" rx="31" ry="37" fill="#26272B"/><ellipse cx="160" cy="88" rx="17" ry="22" fill="#74767B"/><circle cx="160" cy="144" r="13" fill="#D9DADD"/><circle cx="160" cy="144" r="5" fill="#4E5055"/><ellipse cx="160" cy="102" rx="${rx}" ry="78" filter="url(#${k}n)" opacity=".55"/>
+ <g filter="url(#${k}b)">${wash.map(([dx,dy,r,o])=>spot(x+dx,y+dy,r,o)).join('')}</g>
+ ${wash.length?`<ellipse cx="${x}" cy="${y}" rx="17" ry="13" fill="none" stroke="#fff" stroke-width="1.5"/>`:''}
+ <path d="M160 6v12M160 182v12M8 100h12M300 100h12" stroke="#8B8D92"/><text x="10" y="18" font-size="11" fill="#fff">${label}</text><text x="310" y="193" text-anchor="end" font-size="10" fill="#B9BABF">Simulated</text></svg>`; }
+function ring(total,parts,name){ let at=0;const C=2*Math.PI*40,n=parts.reduce((a,p)=>a+p[1],0)||1;
+ return `<div class="ring"><svg viewBox="0 0 100 100" role="img" aria-label="${name}"><g transform="rotate(-90 50 50)">${parts.filter(p=>p[1]).map(([,v,c])=>{const len=v/n*C,o=`<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="11" stroke-dasharray="${Math.max(len-1.5,1)} ${C}" stroke-dashoffset="${-at}"/>`;at+=len;return o;}).join('')}</g><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" fill="#171717">${total}</text></svg><div class="key">${parts.map(([t,v,c])=>`<span><i style="background:${c}"></i><b>${v}</b>${t}</span>`).join('')}</div></div>`; }
+
 /* ---------- Views ---------- */
 const draw={
  worklist(){
   const all=SEED.map(getCase),q=$('#search-case').value.trim().toUpperCase(),st=$('#filter-status').value;
   const n=s=>all.filter(c=>c.stage===s).length;
   $('#worklist-sub').textContent=`${all.length} active cases at ${ACCOUNTS[PERSONAS[who].acct].name}`;
-  $('#worklist-tiles').innerHTML=['New','In planning','Ready for review','Approved'].map(s=>`<div class="card"><b>${n(s)}</b><span class="muted">${s}</span></div>`).join('');
+  const done=all.filter(c=>c.runs.at(-1)==='Complete').length,part=all.filter(c=>c.runs.at(-1)==='Incomplete').length,due=DUE.map(d=>all.filter(c=>c.due===d).length),top=Math.max(...due,1);
+  $('#worklist-tiles').innerHTML=`<div class="card"><h2>Cases by stage</h2>${ring(all.length,[['New',n('New'),'#2073A5'],['In planning',n('In planning'),'#D07628'],['Ready for review',n('Ready for review'),'#8C8C96'],['Approved',n('Approved'),'#098048']],'Cases by stage')}</div><div class="card"><h2>Prior-dose checks</h2>${ring(done+part,[['Complete',done,'#098048'],['Incomplete',part,'#AA272C'],['Not run',all.length-done-part,'#DCDCE2']],'Prior-dose checks')}</div><div class="card"><h2>Cases due</h2><div class="bars">${due.map((v,i)=>`<div><b>${v}</b><i style="height:${v/top*62}px"></i>${DUE[i]}</div>`).join('')}</div></div>`;
   const rows=all.filter(c=>c.id.includes(q)&&(!st||c.stage===st)&&(!mine||c.mine));
   $('#worklist-body').innerHTML=rows.map(c=>`<tr><td>${c.id}</td><td>${c.site}</td><td>${tag(c.stage)}</td><td>1 on file</td><td>${c.due}</td><td class="num"><a class="btn case-open" href="#/case/${c.id}" data-pendo-id="case-open">Open</a></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No cases match. Clear the filters to see all cases.</td></tr>';
  },
  overview(){ $('#select-template').value=cur.template;$('#chk-images-reviewed').checked=cur.images;able('#btn-continue-case',!!cur.template);$('#overview-msg').textContent='';
   $('#case-details').innerHTML=dl([['Case',cur.id],['Site',cur.site],['Prior course','1 on file'],['Due',cur.due]]); },
  'prior-dose'(){ fold('#btn-advanced-settings','#advanced-panel',false);fold('#btn-manual-alignment','#manual-panel',false);$('#chk-include-prior').checked=cur.include;$('#run-status').textContent=cur.runs.length?`Runs so far: ${cur.runs.length}`:'';
-  $('#prior-body').innerHTML=`<tr><td>Course 1</td><td>${cur.site}</td><td class="num">${cur.prior}</td></tr>`; },
+  $('#prior-body').innerHTML=`<tr><td>Course 1</td><td>${cur.site}</td><td class="num">${cur.prior}</td></tr>`;
+  const h=hash(cur.id);$('#prior-scans').innerHTML=scan('Prior course',h,[[-14,8,46,.34]])+scan('New plan',h+5,[[0,0,40,.34]]); },
  results(){ const last=cur.runs.at(-1),ok=last==='Complete';
   $('#result-note').className='note '+(ok?'ok':'bad');
   $('#result-note').textContent=!last?'No check has been run for this case yet.':ok?`Run ${cur.runs.length}: Complete. Totals include the prior course.`:`Run ${cur.runs.length}: Incomplete. Totals could not be calculated. Review the setup and run again.`;
   $('#result-body').innerHTML=['Structure 1','Structure 2','Structure 3','Structure 4'].map((s,i)=>{const a=12+(hash(cur.id+s)%18),b=Math.round(cur.prior*(.25+i*.15));return `<tr><td>${s}</td><td class="num">${a}</td><td class="num">${ok?b:'n/a'}</td><td class="num">${ok?a+b:'n/a'}</td><td><span class="tag ${ok?'ok':'bad'}">${ok?'Calculated':'Incomplete'}</span></td></tr>`;}).join('');
   $('#run-body').innerHTML=cur.runs.map((r,i)=>`<tr><td>${i+1}</td><td><span class="tag ${r==='Complete'?'ok':'bad'}">${r}</span></td></tr>`).join('')||'<tr><td colspan="2" class="muted">No runs yet</td></tr>';
+  const h=hash(cur.id);$('#result-scans').innerHTML=scan(ok?'Combined total':'No total to show',h+5,ok?[[-14,8,46,.26],[0,0,40,.28]]:[]);
   able('#btn-accept-results',ok);$('#result-msg').textContent=''; },
- compare(){ $('#plan-a').classList.toggle('sel',cur.plan==='A');$('#plan-b').classList.toggle('sel',cur.plan==='B');$('#select-choice-reason').value=cur.reason;able('#btn-save-choice',cur.plan&&cur.reason);$('#compare-msg').textContent='';
+ compare(){ const h=hash(cur.id);$('#scan-a').innerHTML=scan('Plan A',h+5,[[0,0,52,.34]]);$('#scan-b').innerHTML=scan('Plan B',h+5,[[0,0,40,.34]]);$('#plan-a').classList.toggle('sel',cur.plan==='A');$('#plan-b').classList.toggle('sel',cur.plan==='B');$('#select-choice-reason').value=cur.reason;able('#btn-save-choice',cur.plan&&cur.reason);$('#compare-msg').textContent='';
   const c=(k,m)=>Array.from({length:45},(_,i)=>{const x=i/44,y=1/(1+Math.exp((x-m)*k));return `${i?'L':'M'}${50+x*820},${215-y*185}`;}).join('');
-  $('#dvh-chart').innerHTML=[0,50,100].map(v=>`<path d="M50 ${215-v*1.85}H870" stroke="#DCDCE2"/><text x="42" y="${219-v*1.85}" text-anchor="end" font-size="12" fill="#5C5C66">${v}%</text>`).join('')+`<path d="${c(22,.78)}" fill="none" stroke="#D07628" stroke-width="2.5"/><path d="${c(16,.69)}" fill="none" stroke="#2073A5" stroke-width="2.5" stroke-dasharray="7 4"/><text x="735" y="60" font-size="13" fill="#B45F17">Plan A</text><text x="520" y="110" font-size="13" fill="#2073A5">Plan B</text><text x="870" y="238" text-anchor="end" font-size="12" fill="#5C5C66">Dose, simulated units</text>`; },
+  $('#dvh-chart').innerHTML=[0,50,100].map(v=>`<path d="M50 ${215-v*1.85}H870" stroke="#3A3C42"/><text x="42" y="${219-v*1.85}" text-anchor="end" font-size="12" fill="#C9C9D0">${v}%</text>`).join('')+`<path d="${c(22,.78)}" fill="none" stroke="#F0A35E" stroke-width="2.5"/><path d="${c(16,.69)}" fill="none" stroke="#5BB0E0" stroke-width="2.5" stroke-dasharray="7 4"/><text x="735" y="60" font-size="13" fill="#F0A35E">Plan A</text><text x="520" y="110" font-size="13" fill="#5BB0E0">Plan B</text><text x="870" y="238" text-anchor="end" font-size="12" fill="#C9C9D0">Dose, simulated units</text>`; },
  approval(){ fold('#btn-open-checklist','#checklist-panel',false);$('#chk-prior-reviewed').checked=$('#chk-plan-reviewed').checked=cur.stage==='Approved';able('#btn-approve-plan',false);$('#approval-msg').textContent=cur.stage==='Approved'?'':'';
   $('#approval-summary').innerHTML=dl([['Prior-dose check',cur.runs.at(-1)||'Not run'],['Chosen plan',cur.plan?'Plan '+cur.plan:'Not chosen'],['Reason',cur.reason||'Not given'],['Stage',cur.stage]]);
   $('#approval-activity').innerHTML=cur.log.map(x=>`<p>${x}</p>`).join(''); },
