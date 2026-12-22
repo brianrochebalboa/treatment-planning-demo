@@ -14,59 +14,59 @@
 -->
 <style>
 :root{--ink:#171717;--purple:#6D2FAE;--green:#098048;--blue:#2073A5;--orange:#D07628;--red:#AA272C;
---bg:#F4F4F6;--card:#fff;--line:#DCDCE2;--soft:#EEEAF4;--muted:#5C5C66}
+--bg:#F4F4F6;--card:#fff;--line:#DCDCE2;--accent:#B45F17;--accent-dark:#934C10;--muted:#5C5C66}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Avenir Next LT Pro","Avenir Next",Avenir,"Nunito Sans","Segoe UI",system-ui,sans-serif}
 button,select,input{font:inherit;color:inherit}
-a{color:var(--purple)}
+a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.demo-banner{background:var(--purple);color:#fff;text-align:center;padding:5px 12px;font-size:13px}
-header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px 24px}
-.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600}
-header nav{display:flex;gap:4px}
-header nav a{color:#D9D9DF;text-decoration:none;padding:6px 12px;border-radius:6px}
-header nav a:hover,header nav a.on{background:#33333A;color:#fff}
+.demo-banner{background:var(--ink);color:#fff;text-align:center;padding:5px 12px;font-size:13px}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+header nav{display:flex;gap:22px;align-self:stretch}
+header nav a{color:var(--muted);text-decoration:none;font-weight:600;display:flex;align-items:center;min-height:44px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+header nav a:hover,header nav a.on{color:var(--ink)}header nav a.on{border-bottom-color:var(--orange)}
 .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
-.who select{background:#2A2A30;color:#fff;border:1px solid #4A4A52;border-radius:6px;padding:6px 8px;max-width:270px}
-.site{color:#C9C9D0}
+.who select{background:#fff;border:1px solid #B9B9C2;border-radius:3px;padding:7px 9px;max-width:270px}
+.site{color:var(--muted)}
 main{max-width:1180px;margin:0 auto;padding:22px 24px 40px}
 .view{display:none}.view.on{display:block}
-h1{font-size:23px;line-height:1.25;margin:0 0 4px;font-weight:600}
-h2{font-size:15px;margin:0 0 12px;font-weight:600}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px;font-weight:700}
+h2{font-size:17px;margin:0 0 12px;font-weight:700}
 p{margin:0 0 10px}.muted{color:var(--muted)}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:20px;margin-bottom:16px}
 .cols{display:grid;grid-template-columns:3fr 2fr;gap:16px}.half{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
 .tiles .card{margin:0;padding:14px 18px}.tiles b{display:block;font-size:26px;font-weight:600;line-height:1.2}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools input,.tools select,.field select{border:1px solid #B9B9C2;border-radius:6px;padding:7px 9px;background:#fff}
+.tools input,.tools select,.field select{border:1px solid #B9B9C2;border-radius:3px;padding:7px 9px;background:#fff}
 .field{display:block;margin-bottom:14px}.field span{display:block;margin-bottom:4px}.field select{width:100%}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}th{font-weight:600;font-size:13px;color:var(--muted);text-align:left}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.btn{border:1px solid #B9B9C2;background:#fff;border-radius:6px;padding:8px 15px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
-.btn:hover{border-color:var(--purple)}
-.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}.btn.primary:hover{background:#5B2693}
+.btn{border:1px solid #8C8C96;background:#fff;border-radius:99px;padding:8px 18px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-dark)}
 .btn.primary[aria-disabled=true],.btn.primary[aria-disabled=true]:hover,.btn[aria-disabled=true],.btn[aria-disabled=true]:hover{background:#E6E6EA;border-color:#E6E6EA;color:#6A6A74;cursor:default}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:12.5px;background:#ECECF0}
 .tag.ok{background:#E1F1E8;color:#066238}.tag.bad{background:#F7E4E5;color:var(--red)}.tag.wait{background:#FAEBDD;color:#8A4708}.tag.go{background:#E0EDF5;color:#175A83}
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}
-.tabs a{padding:9px 15px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
-.tabs a:hover{color:var(--ink)}.tabs a.on{color:var(--purple);border-color:var(--purple)}
-.note{border-radius:6px;padding:12px 14px;margin-bottom:16px;background:#E0EDF5}.note.bad{background:#F7E4E5}.note.ok{background:#E1F1E8}
-.fold{border:1px solid var(--line);border-radius:6px;margin:4px 0 14px}
+.tabs a{padding:10px 0;margin-right:26px;font-weight:600;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}.tabs a.on{color:var(--ink);border-color:var(--orange)}
+.note{border-radius:3px;padding:12px 14px;margin-bottom:16px;background:#E0EDF5}.note.bad{background:#F7E4E5}.note.ok{background:#E1F1E8}
+.fold{border:1px solid var(--line);border-radius:3px;margin:4px 0 14px}
 .fold>button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--muted);font-size:13px}
-.fold>div{padding:4px 12px 12px}.check{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.check input{margin-top:3px;accent-color:var(--purple)}
+.fold>div{padding:4px 12px 12px}.check{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.check input{margin-top:3px;accent-color:var(--accent)}
 [hidden]{display:none!important}
 dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0}dt{color:var(--muted)}dd{margin:0}
 .msg{color:var(--red);min-height:20px;font-size:13px}
-.plan.sel{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
+.plan.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 svg.dvh{width:100%;height:auto;display:block}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 26px}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 @media(max-width:800px){.cols,.half{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.who{margin-left:0;flex-wrap:wrap}main{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -74,7 +74,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 26px}
 <body>
 <div class="demo-banner" id="demo-banner">Demo: all data is simulated. Fictional product, hospitals and cases. Not for clinical use.</div>
 <header id="app-header">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#6D2FAE"/><path d="M5 17c3 0 3-2 5.500-2s3 2 5.500 2 3-2 5-2M8 11h10M13 6v9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>PlanHarbor</div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="13" fill="#2073A5"/><path d="M5 17c3 0 3-2 5.500-2s3 2 5.500 2 3-2 5-2M8 11h10M13 6v9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>PlanHarbor</div>
   <nav id="nav-main" aria-label="Main">
     <a href="#/worklist" id="nav-worklist" data-pendo-id="nav-worklist">Worklist</a>
     <a href="#/help" id="nav-help" data-pendo-id="nav-help">Help and releases</a>
@@ -124,7 +124,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 26px}
     <div class="fold" id="advanced-settings"><button id="btn-advanced-settings" data-pendo-id="btn-advanced-settings" aria-expanded="false" aria-controls="advanced-panel">More settings</button>
       <div id="advanced-panel" hidden><label class="check"><input type="checkbox" id="chk-include-prior" name="include-prior" data-pendo-id="chk-include-prior"><span>Include prior course in totals</span></label></div></div>
     <div class="fold" id="manual-alignment"><button id="btn-manual-alignment" data-pendo-id="btn-manual-alignment" aria-expanded="false" aria-controls="manual-panel">Manual alignment (legacy tool)</button>
-      <div id="manual-panel" hidden><p class="muted">Nudge the earlier images to line up with the new ones.</p><label class="field"><span>Shift: <b id="shift-value">0 mm</b></span><input type="range" id="range-shift" name="shift" data-pendo-id="range-shift" min="-10" max="10" value="0" style="width:100%;accent-color:#6D2FAE"></label><button class="btn" id="btn-apply-alignment" data-pendo-id="btn-apply-alignment">Apply alignment</button></div></div>
+      <div id="manual-panel" hidden><p class="muted">Nudge the earlier images to line up with the new ones.</p><label class="field"><span>Shift: <b id="shift-value">0 mm</b></span><input type="range" id="range-shift" name="shift" data-pendo-id="range-shift" min="-10" max="10" value="0" style="width:100%;accent-color:#D07628"></label><button class="btn" id="btn-apply-alignment" data-pendo-id="btn-apply-alignment">Apply alignment</button></div></div>
     <div class="acts"><button class="btn primary" id="btn-run-check" data-pendo-id="btn-run-check">Run check</button><span class="muted" id="run-status" role="status"></span></div>
   </div><div class="card"><h2>Prior courses on file</h2><table id="prior-table"><thead><tr><th>Course</th><th>Site</th><th class="num">Dose units</th></tr></thead><tbody id="prior-body"></tbody></table></div></div>
 </section>
@@ -235,7 +235,7 @@ const draw={
   able('#btn-accept-results',ok);$('#result-msg').textContent=''; },
  compare(){ $('#plan-a').classList.toggle('sel',cur.plan==='A');$('#plan-b').classList.toggle('sel',cur.plan==='B');$('#select-choice-reason').value=cur.reason;able('#btn-save-choice',cur.plan&&cur.reason);$('#compare-msg').textContent='';
   const c=(k,m)=>Array.from({length:45},(_,i)=>{const x=i/44,y=1/(1+Math.exp((x-m)*k));return `${i?'L':'M'}${50+x*820},${215-y*185}`;}).join('');
-  $('#dvh-chart').innerHTML=[0,50,100].map(v=>`<path d="M50 ${215-v*1.85}H870" stroke="#DCDCE2"/><text x="42" y="${219-v*1.85}" text-anchor="end" font-size="12" fill="#5C5C66">${v}%</text>`).join('')+`<path d="${c(22,.78)}" fill="none" stroke="#6D2FAE" stroke-width="2.5"/><path d="${c(16,.69)}" fill="none" stroke="#2073A5" stroke-width="2.5" stroke-dasharray="7 4"/><text x="735" y="60" font-size="13" fill="#6D2FAE">Plan A</text><text x="520" y="110" font-size="13" fill="#2073A5">Plan B</text><text x="870" y="238" text-anchor="end" font-size="12" fill="#5C5C66">Dose, simulated units</text>`; },
+  $('#dvh-chart').innerHTML=[0,50,100].map(v=>`<path d="M50 ${215-v*1.85}H870" stroke="#DCDCE2"/><text x="42" y="${219-v*1.85}" text-anchor="end" font-size="12" fill="#5C5C66">${v}%</text>`).join('')+`<path d="${c(22,.78)}" fill="none" stroke="#D07628" stroke-width="2.5"/><path d="${c(16,.69)}" fill="none" stroke="#2073A5" stroke-width="2.5" stroke-dasharray="7 4"/><text x="735" y="60" font-size="13" fill="#B45F17">Plan A</text><text x="520" y="110" font-size="13" fill="#2073A5">Plan B</text><text x="870" y="238" text-anchor="end" font-size="12" fill="#5C5C66">Dose, simulated units</text>`; },
  approval(){ fold('#btn-open-checklist','#checklist-panel',false);$('#chk-prior-reviewed').checked=$('#chk-plan-reviewed').checked=cur.stage==='Approved';able('#btn-approve-plan',false);$('#approval-msg').textContent=cur.stage==='Approved'?'':'';
   $('#approval-summary').innerHTML=dl([['Prior-dose check',cur.runs.at(-1)||'Not run'],['Chosen plan',cur.plan?'Plan '+cur.plan:'Not chosen'],['Reason',cur.reason||'Not given'],['Stage',cur.stage]]);
   $('#approval-activity').innerHTML=cur.log.map(x=>`<p>${x}</p>`).join(''); },
@@ -254,7 +254,7 @@ function route(){
 }
 const on=(id,ev,f)=>$(id).addEventListener(ev,f);
 on('#search-case','input',draw.worklist);on('#filter-status','change',draw.worklist);
-on('#btn-my-cases','click',()=>{mine=!mine;$('#btn-my-cases').setAttribute('aria-pressed',mine);$('#btn-my-cases').style.borderColor=mine?'#6D2FAE':'';draw.worklist();});
+on('#btn-my-cases','click',()=>{mine=!mine;$('#btn-my-cases').setAttribute('aria-pressed',mine);$('#btn-my-cases').style.borderColor=mine?'#D07628':'';draw.worklist();});
 on('#btn-refresh-worklist','click',()=>{draw.worklist();toast('Worklist is up to date');});
 on('#select-template','change',e=>{cur.template=e.target.value;able('#btn-continue-case',!!cur.template);});
 on('#chk-images-reviewed','change',e=>{cur.images=e.target.checked;});
