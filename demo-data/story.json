@@ -250,8 +250,10 @@
   ],
   "items": {
    "prior-dose-tip": {
-    "guideId": "",
-    "stepIds": []
+    "guideId": "pq05fVetm4nx9iTPwuswPQIpK00",
+    "stepIds": [
+     "P6ZlnGUjklM2qo__e95DZtLXbII"
+    ]
    }
   }
  },

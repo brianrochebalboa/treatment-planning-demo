@@ -2,7 +2,7 @@
 import json
 START, DAYS, LAUNCH, SEND_ENABLED = '2026-12-21', 32, '2026-12-30', True  # last day 2027-01-21
 QUIET_DAYS = ['2026-12-24', '2026-12-25', '2027-01-01']
-GUIDE_PUBLISHED = False  # set True once the guide is live in Pendo. Until then no guide views or guide effect are simulated.
+GUIDE_PUBLISHED = True  # published in Pendo 2026-12-21. Simulated guide views start on LAUNCH, so there is a before period.
 GUIDE = {'guideId': 'pq05fVetm4nx9iTPwuswPQIpK00', 'stepIds': ['P6ZlnGUjklM2qo__e95DZtLXbII']} if GUIDE_PUBLISHED else {'guideId': '', 'stepIds': []}
 B = '/treatment-planning-demo#!'; W = B+'/worklist'; O = B+'/case/{case}'; P = O+'/prior-dose'; R = P+'/results'; CMP = O+'/compare'; A = O+'/approval'; HELP = B+'/help'
 ENV = {'demo_environment': 'treatment-planning-demo'}
