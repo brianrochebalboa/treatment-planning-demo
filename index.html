@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PlanHarbor (Demo, simulated data)</title>
+<!--
+  PLANHARBOR: a fictional product built for software walkthroughs.
+  All hospitals, people, cases and dose values are invented. Not a medical device. Not for clinical use.
+  Views live at hash routes: #/worklist, #/case/KITE-27, #/case/KITE-27/prior-dose, #/case/KITE-27/prior-dose/results,
+  #/case/KITE-27/compare, #/case/KITE-27/approval, #/help
+  Every id and data-pendo-id is frozen: page rules, feature rules and guides depend on them.
+-->
+<style>
+:root{--ink:#171717;--purple:#6D2FAE;--green:#098048;--blue:#2073A5;--orange:#D07628;--red:#AA272C;
+--bg:#F4F4F6;--card:#fff;--line:#DCDCE2;--soft:#EEEAF4;--muted:#5C5C66}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Avenir Next LT Pro","Avenir Next",Avenir,"Nunito Sans","Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--purple)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.demo-banner{background:var(--purple);color:#fff;text-align:center;padding:5px 12px;font-size:13px}
+header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600}
+header nav{display:flex;gap:4px}
+header nav a{color:#D9D9DF;text-decoration:none;padding:6px 12px;border-radius:6px}
+header nav a:hover,header nav a.on{background:#33333A;color:#fff}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+.who select{background:#2A2A30;color:#fff;border:1px solid #4A4A52;border-radius:6px;padding:6px 8px;max-width:270px}
+.site{color:#C9C9D0}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 40px}
+.view{display:none}.view.on{display:block}
+h1{font-size:23px;line-height:1.25;margin:0 0 4px;font-weight:600}
+h2{font-size:15px;margin:0 0 12px;font-weight:600}
+p{margin:0 0 10px}.muted{color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:16px}.half{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.tiles .card{margin:0;padding:14px 18px}.tiles b{display:block;font-size:26px;font-weight:600;line-height:1.2}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input,.tools select,.field select{border:1px solid #B9B9C2;border-radius:6px;padding:7px 9px;background:#fff}
+.field{display:block;margin-bottom:14px}.field span{display:block;margin-bottom:4px}.field select{width:100%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th{font-weight:600;font-size:13px;color:var(--muted);text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.btn{border:1px solid #B9B9C2;background:#fff;border-radius:6px;padding:8px 15px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+.btn:hover{border-color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}.btn.primary:hover{background:#5B2693}
+.btn.primary[aria-disabled=true],.btn.primary[aria-disabled=true]:hover,.btn[aria-disabled=true],.btn[aria-disabled=true]:hover{background:#E6E6EA;border-color:#E6E6EA;color:#6A6A74;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:12.5px;background:#ECECF0}
+.tag.ok{background:#E1F1E8;color:#066238}.tag.bad{background:#F7E4E5;color:var(--red)}.tag.wait{background:#FAEBDD;color:#8A4708}.tag.go{background:#E0EDF5;color:#175A83}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}
+.tabs a{padding:9px 15px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}.tabs a.on{color:var(--purple);border-color:var(--purple)}
+.note{border-radius:6px;padding:12px 14px;margin-bottom:16px;background:#E0EDF5}.note.bad{background:#F7E4E5}.note.ok{background:#E1F1E8}
+.fold{border:1px solid var(--line);border-radius:6px;margin:4px 0 14px}
+.fold>button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--muted);font-size:13px}
+.fold>div{padding:4px 12px 12px}.check{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.check input{margin-top:3px;accent-color:var(--purple)}
+[hidden]{display:none!important}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0}dt{color:var(--muted)}dd{margin:0}
+.msg{color:var(--red);min-height:20px;font-size:13px}
+.plan.sel{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
+svg.dvh{width:100%;height:auto;display:block}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 26px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+@media(max-width:800px){.cols,.half{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.who{margin-left:0;flex-wrap:wrap}main{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-banner" id="demo-banner">Demo: all data is simulated. Fictional product, hospitals and cases. Not for clinical use.</div>
+<header id="app-header">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#6D2FAE"/><path d="M5 17c3 0 3-2 5.500-2s3 2 5.500 2 3-2 5-2M8 11h10M13 6v9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>PlanHarbor</div>
+  <nav id="nav-main" aria-label="Main">
+    <a href="#/worklist" id="nav-worklist" data-pendo-id="nav-worklist">Worklist</a>
+    <a href="#/help" id="nav-help" data-pendo-id="nav-help">Help and releases</a>
+  </nav>
+  <div class="who"><span class="site" id="site-label"></span>
+    <select id="persona-select" data-pendo-id="persona-select" aria-label="Demo persona"></select></div>
+</header>
+<main id="main">
+
+<section class="view" id="view-worklist" data-view="worklist">
+  <div class="top"><div><h1>Worklist</h1><div class="muted" id="worklist-sub"></div></div>
+    <button class="btn" id="btn-refresh-worklist" data-pendo-id="btn-refresh-worklist">Refresh</button></div>
+  <div class="tiles" id="worklist-tiles"></div>
+  <div class="card">
+    <div class="tools" style="margin-bottom:12px">
+      <input id="search-case" name="search-case" data-pendo-id="search-case" placeholder="Find a case, e.g. KITE" aria-label="Find a case">
+      <select id="filter-status" data-pendo-id="filter-status" aria-label="Status"><option value="">All statuses</option><option>New</option><option>In planning</option><option>Ready for review</option><option>Approved</option></select>
+      <button class="btn" id="btn-my-cases" data-pendo-id="btn-my-cases" aria-pressed="false">Assigned to me</button>
+    </div>
+    <div class="scroll"><table id="worklist-table"><thead><tr><th>Case</th><th>Site</th><th>Stage</th><th>Prior course</th><th>Due</th><th></th></tr></thead><tbody id="worklist-body"></tbody></table></div>
+  </div>
+</section>
+
+<div id="case-head" hidden>
+  <div class="top" style="margin-bottom:10px"><div><h1 id="case-title"></h1><div class="muted" id="case-sub"></div></div><span class="tag" id="case-stage"></span></div>
+  <nav class="tabs" id="case-tabs" aria-label="Case">
+    <a id="tab-overview" data-pendo-id="tab-overview" data-t="overview">Overview</a>
+    <a id="tab-prior-dose" data-pendo-id="tab-prior-dose" data-t="prior-dose">Prior dose</a>
+    <a id="tab-compare" data-pendo-id="tab-compare" data-t="compare">Compare plans</a>
+    <a id="tab-approval" data-pendo-id="tab-approval" data-t="approval">Approval</a>
+  </nav>
+</div>
+
+<section class="view" id="view-overview" data-view="overview">
+  <div class="cols"><div class="card"><h2>Prepare this case</h2>
+    <label class="field"><span>Plan template</span><select id="select-template" data-pendo-id="select-template"><option value="">Not selected</option><option>Standard template A</option><option>Standard template B</option><option>Short course template</option></select></label>
+    <label class="check"><input type="checkbox" id="chk-images-reviewed" name="images-reviewed" data-pendo-id="chk-images-reviewed"><span>Images reviewed</span></label>
+    <div class="acts"><button class="btn primary" id="btn-continue-case" data-pendo-id="btn-continue-case">Continue to prior dose</button><span class="msg" id="overview-msg" role="status"></span></div>
+  </div><div class="card"><h2>Case details</h2><dl id="case-details"></dl></div></div>
+</section>
+
+<section class="view" id="view-prior-dose" data-view="prior-dose">
+  <div class="cols"><div class="card"><h2>Prior-dose check</h2>
+    <p class="muted">Adds earlier treatment to the new plan so totals can be reviewed.</p>
+    <label class="field"><span>Alignment method</span><select id="select-alignment" data-pendo-id="select-alignment"><option>Automatic</option><option>Automatic, bone match</option></select></label>
+    <label class="field"><span>Calculation detail</span><select id="select-detail" data-pendo-id="select-detail"><option>Standard</option><option>Fine</option></select></label>
+    <div class="fold" id="advanced-settings"><button id="btn-advanced-settings" data-pendo-id="btn-advanced-settings" aria-expanded="false" aria-controls="advanced-panel">More settings</button>
+      <div id="advanced-panel" hidden><label class="check"><input type="checkbox" id="chk-include-prior" name="include-prior" data-pendo-id="chk-include-prior"><span>Include prior course in totals</span></label></div></div>
+    <div class="fold" id="manual-alignment"><button id="btn-manual-alignment" data-pendo-id="btn-manual-alignment" aria-expanded="false" aria-controls="manual-panel">Manual alignment (legacy tool)</button>
+      <div id="manual-panel" hidden><p class="muted">Nudge the earlier images to line up with the new ones.</p><label class="field"><span>Shift: <b id="shift-value">0 mm</b></span><input type="range" id="range-shift" name="shift" data-pendo-id="range-shift" min="-10" max="10" value="0" style="width:100%;accent-color:#6D2FAE"></label><button class="btn" id="btn-apply-alignment" data-pendo-id="btn-apply-alignment">Apply alignment</button></div></div>
+    <div class="acts"><button class="btn primary" id="btn-run-check" data-pendo-id="btn-run-check">Run check</button><span class="muted" id="run-status" role="status"></span></div>
+  </div><div class="card"><h2>Prior courses on file</h2><table id="prior-table"><thead><tr><th>Course</th><th>Site</th><th class="num">Dose units</th></tr></thead><tbody id="prior-body"></tbody></table></div></div>
+</section>
+
+<section class="view" id="view-results" data-view="results">
+  <div class="note" id="result-note" role="status"></div>
+  <div class="cols"><div class="card"><h2>Totals by structure (simulated)</h2><div class="scroll"><table id="result-table"><thead><tr><th>Structure</th><th class="num">New plan</th><th class="num">Prior</th><th class="num">Total</th><th>Status</th></tr></thead><tbody id="result-body"></tbody></table></div>
+    <div class="acts"><button class="btn primary" id="btn-accept-results" data-pendo-id="btn-accept-results">Accept and compare plans</button><button class="btn" id="btn-back-to-setup" data-pendo-id="btn-back-to-setup">Back to setup</button><button class="btn" id="btn-export-summary" data-pendo-id="btn-export-summary">Export summary</button></div><div class="msg" id="result-msg" role="status"></div>
+  </div><div class="card"><h2>Runs for this case</h2><table id="run-table"><thead><tr><th>Run</th><th>Result</th></tr></thead><tbody id="run-body"></tbody></table></div></div>
+</section>
+
+<section class="view" id="view-compare" data-view="compare">
+  <div class="card"><h2>Dose and volume, target structure (simulated)</h2><svg class="dvh" id="dvh-chart" viewBox="0 0 900 250" role="img" aria-label="Simulated curves for plan A and plan B"></svg></div>
+  <div class="half">
+    <div class="card plan" id="plan-a"><h2>Plan A</h2><dl><dt>Coverage</dt><dd>96%</dd><dt>Total units</dt><dd>612</dd><dt>Beam time</dt><dd>4.2 min</dd></dl><div class="acts"><button class="btn" id="btn-choose-plan-a" data-pendo-id="btn-choose-plan-a">Choose plan A</button></div></div>
+    <div class="card plan" id="plan-b"><h2>Plan B</h2><dl><dt>Coverage</dt><dd>94%</dd><dt>Total units</dt><dd>548</dd><dt>Beam time</dt><dd>3.1 min</dd></dl><div class="acts"><button class="btn" id="btn-choose-plan-b" data-pendo-id="btn-choose-plan-b">Choose plan B</button></div></div>
+  </div>
+  <div class="card"><label class="field" style="max-width:360px"><span>Reason for choice</span><select id="select-choice-reason" data-pendo-id="select-choice-reason"><option value="">Not selected</option><option>Better coverage</option><option>Lower totals</option><option>Shorter beam time</option></select></label>
+    <div class="acts"><button class="btn primary" id="btn-save-choice" data-pendo-id="btn-save-choice">Save choice</button><span class="msg" id="compare-msg" role="status"></span></div></div>
+</section>
+
+<section class="view" id="view-approval" data-view="approval">
+  <div class="cols"><div class="card"><h2>Review and approve</h2><dl id="approval-summary"></dl>
+    <div class="fold" id="approval-checklist" style="margin-top:16px"><button id="btn-open-checklist" data-pendo-id="btn-open-checklist" aria-expanded="false" aria-controls="checklist-panel">Review checklist</button><div id="checklist-panel" hidden>
+      <label class="check"><input type="checkbox" id="chk-prior-reviewed" name="prior-reviewed" data-pendo-id="chk-prior-reviewed"><span>Prior-dose results reviewed</span></label>
+      <label class="check"><input type="checkbox" id="chk-plan-reviewed" name="plan-reviewed" data-pendo-id="chk-plan-reviewed"><span>Chosen plan reviewed</span></label></div></div>
+    <div class="acts"><button class="btn primary" id="btn-approve-plan" data-pendo-id="btn-approve-plan">Approve plan</button><button class="btn" id="btn-return-plan" data-pendo-id="btn-return-plan">Return to planning</button></div><div class="msg" id="approval-msg" role="status"></div>
+  </div><div class="card"><h2>Activity</h2><div id="approval-activity" class="muted"></div></div></div>
+</section>
+
+<section class="view" id="view-help" data-view="help">
+  <div class="top"><h1>Help and releases</h1><button class="btn" id="btn-reset-demo" data-pendo-id="btn-reset-demo">Reset demo data</button></div>
+  <div class="half"><div class="card"><h2>Release notes</h2><p><b>3.2</b> Plan comparison shows beam time.</p><p><b>3.1</b> In-app guidance is available. Prior-dose check keeps a run history.</p><p><b>3.0</b> First release of the prior-dose check.</p><p class="muted" id="your-release"></p></div>
+  <div class="card"><h2>Articles</h2>
+    <details><summary id="help-prior-dose" data-pendo-id="help-prior-dose">Why is my prior-dose result incomplete?</summary><p>Totals need the prior course. Open More settings, select Include prior course in totals, then run the check again.</p></details>
+    <details><summary id="help-compare" data-pendo-id="help-compare">Saving a plan choice</summary><p>Choose a plan and a reason, then save.</p></details>
+    <details><summary id="help-approval" data-pendo-id="help-approval">Approving a plan</summary><p>Open the review checklist and complete both items. Approve plan then becomes available.</p></details></div></div>
+</section>
+</main>
+<footer>PlanHarbor is a fictional product. Simulated data only. Not a medical device.</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- Pendo (public install key for this demo app) ---------- */
+const PENDO_KEY='29e9079f-2d78-40a5-ae60-d244ed149561', ENV='treatment-planning-demo';
+const H=(id,name,type,region,release_version,seats_licensed)=>({id:'tp-acct-'+id,name,hospital_type:type,region,release_version,seats_licensed});
+const ACCOUNTS=Object.fromEntries([
+ H('brindlemoor','Brindlemoor University Hospital','Academic','Northeast','3.2',60),
+ H('quillhaven','Quillhaven Cancer Center','Cancer center','West','3.2',45),
+ H('osterpoint','Oster Point Regional','Regional','Southeast','3.1',30),
+ H('fennick','Fennick Lake Health','Community','Midwest','3.1',18),
+ H('marrowgate','Marrowgate Medical Center','Regional','South','3.0',18),
+ H('tamsin','Tamsin Valley Hospital','Community','West','3.0',22)].map(a=>[a.id,a]));
+const PERSONAS={
+ dosimetrist:{id:'tp-demo-dosimetrist',name:'Robin Sample',role:'Dosimetrist',exp:'Experienced',acct:'tp-acct-brindlemoor'},
+ physicist:{id:'tp-demo-physicist',name:'Casey Sample',role:'Physicist',exp:'Experienced',acct:'tp-acct-fennick'},
+ oncologist:{id:'tp-demo-oncologist',name:'Jordan Sample',role:'Oncologist',exp:'Experienced',acct:'tp-acct-quillhaven'},
+ older:{id:'tp-demo-dosimetrist-older',name:'Avery Sample',role:'Dosimetrist',exp:'New',acct:'tp-acct-marrowgate'}};
+let who='dosimetrist';
+const identity=()=>{const p=PERSONAS[who],a=ACCOUNTS[p.acct];return{
+ visitor:{id:p.id,full_name:p.name,role:p.role,experience_level:p.exp,demo_environment:ENV},
+ account:{...a,demo_environment:ENV}}};
+(function(k){(function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+ v=['initialize','identify','updateOptions','pageLoad','track','trackAgent'];for(w=0,x=v.length;w<x;++w)(function(m){
+ o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+ y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo.io/agent/static/'+k+'/pendo.js';
+ z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');})(PENDO_KEY);
+
+/* ---------- Simulated data ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const SEED=['KITE-27','MAPLE-41','PEBBLE-13','LANTERN-58','CEDAR-36','COMET-72','WILLOW-19','ANCHOR-64','MEADOW-22','COPPER-85'];
+const SITES=['Site 1','Site 2','Site 3','Site 4'], DUE=['Today','Tomorrow','In 2 days','In 3 days'];
+let cases;
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function getCase(id){ if(!cases[id]){const h=hash(id);cases[id]={id,site:SITES[h%4],due:DUE[(h>>>3)%4],prior:20+h%25,mine:h%2===0,stage:'New',template:'',images:false,include:false,runs:[],plan:'',reason:'',log:['Case created']};} return cases[id]; }
+function reset(){ cases={}; SEED.forEach((id,i)=>{getCase(id).stage=['New','New','In planning','New','Ready for review','In planning','New','Approved','In planning','Ready for review'][i];}); }
+reset();
+let cur=null,mine=false,timer=0;
+const STAGE={'New':'go','In planning':'wait','Ready for review':'','Approved':'ok'};
+const tag=s=>`<span class="tag ${STAGE[s]||''}">${s}</span>`;
+const dl=rows=>rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>e.classList.remove('on'),2200);};
+const go=h=>{location.hash=h;}, base=()=>'/case/'+cur.id;
+const able=(id,ok)=>$(id).setAttribute('aria-disabled',String(!ok)), isOff=id=>$(id).getAttribute('aria-disabled')==='true';
+const fold=(btn,panel,open)=>{$(btn).setAttribute('aria-expanded',String(open));$(panel).hidden=!open;};
+const flip=(btn,panel)=>fold(btn,panel,$(panel).hidden);
+
+/* ---------- Views ---------- */
+const draw={
+ worklist(){
+  const all=SEED.map(getCase),q=$('#search-case').value.trim().toUpperCase(),st=$('#filter-status').value;
+  const n=s=>all.filter(c=>c.stage===s).length;
+  $('#worklist-sub').textContent=`${all.length} active cases at ${ACCOUNTS[PERSONAS[who].acct].name}`;
+  $('#worklist-tiles').innerHTML=['New','In planning','Ready for review','Approved'].map(s=>`<div class="card"><b>${n(s)}</b><span class="muted">${s}</span></div>`).join('');
+  const rows=all.filter(c=>c.id.includes(q)&&(!st||c.stage===st)&&(!mine||c.mine));
+  $('#worklist-body').innerHTML=rows.map(c=>`<tr><td>${c.id}</td><td>${c.site}</td><td>${tag(c.stage)}</td><td>1 on file</td><td>${c.due}</td><td class="num"><a class="btn case-open" href="#/case/${c.id}" data-pendo-id="case-open">Open</a></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No cases match. Clear the filters to see all cases.</td></tr>';
+ },
+ overview(){ $('#select-template').value=cur.template;$('#chk-images-reviewed').checked=cur.images;able('#btn-continue-case',!!cur.template);$('#overview-msg').textContent='';
+  $('#case-details').innerHTML=dl([['Case',cur.id],['Site',cur.site],['Prior course','1 on file'],['Due',cur.due]]); },
+ 'prior-dose'(){ fold('#btn-advanced-settings','#advanced-panel',false);fold('#btn-manual-alignment','#manual-panel',false);$('#chk-include-prior').checked=cur.include;$('#run-status').textContent=cur.runs.length?`Runs so far: ${cur.runs.length}`:'';
+  $('#prior-body').innerHTML=`<tr><td>Course 1</td><td>${cur.site}</td><td class="num">${cur.prior}</td></tr>`; },
+ results(){ const last=cur.runs.at(-1),ok=last==='Complete';
+  $('#result-note').className='note '+(ok?'ok':'bad');
+  $('#result-note').textContent=!last?'No check has been run for this case yet.':ok?`Run ${cur.runs.length}: Complete. Totals include the prior course.`:`Run ${cur.runs.length}: Incomplete. Totals could not be calculated. Review the setup and run again.`;
+  $('#result-body').innerHTML=['Structure 1','Structure 2','Structure 3','Structure 4'].map((s,i)=>{const a=12+(hash(cur.id+s)%18),b=Math.round(cur.prior*(.25+i*.15));return `<tr><td>${s}</td><td class="num">${a}</td><td class="num">${ok?b:'n/a'}</td><td class="num">${ok?a+b:'n/a'}</td><td><span class="tag ${ok?'ok':'bad'}">${ok?'Calculated':'Incomplete'}</span></td></tr>`;}).join('');
+  $('#run-body').innerHTML=cur.runs.map((r,i)=>`<tr><td>${i+1}</td><td><span class="tag ${r==='Complete'?'ok':'bad'}">${r}</span></td></tr>`).join('')||'<tr><td colspan="2" class="muted">No runs yet</td></tr>';
+  able('#btn-accept-results',ok);$('#result-msg').textContent=''; },
+ compare(){ $('#plan-a').classList.toggle('sel',cur.plan==='A');$('#plan-b').classList.toggle('sel',cur.plan==='B');$('#select-choice-reason').value=cur.reason;able('#btn-save-choice',cur.plan&&cur.reason);$('#compare-msg').textContent='';
+  const c=(k,m)=>Array.from({length:45},(_,i)=>{const x=i/44,y=1/(1+Math.exp((x-m)*k));return `${i?'L':'M'}${50+x*820},${215-y*185}`;}).join('');
+  $('#dvh-chart').innerHTML=[0,50,100].map(v=>`<path d="M50 ${215-v*1.85}H870" stroke="#DCDCE2"/><text x="42" y="${219-v*1.85}" text-anchor="end" font-size="12" fill="#5C5C66">${v}%</text>`).join('')+`<path d="${c(22,.78)}" fill="none" stroke="#6D2FAE" stroke-width="2.5"/><path d="${c(16,.69)}" fill="none" stroke="#2073A5" stroke-width="2.5" stroke-dasharray="7 4"/><text x="735" y="60" font-size="13" fill="#6D2FAE">Plan A</text><text x="520" y="110" font-size="13" fill="#2073A5">Plan B</text><text x="870" y="238" text-anchor="end" font-size="12" fill="#5C5C66">Dose, simulated units</text>`; },
+ approval(){ fold('#btn-open-checklist','#checklist-panel',false);$('#chk-prior-reviewed').checked=$('#chk-plan-reviewed').checked=cur.stage==='Approved';able('#btn-approve-plan',false);$('#approval-msg').textContent=cur.stage==='Approved'?'':'';
+  $('#approval-summary').innerHTML=dl([['Prior-dose check',cur.runs.at(-1)||'Not run'],['Chosen plan',cur.plan?'Plan '+cur.plan:'Not chosen'],['Reason',cur.reason||'Not given'],['Stage',cur.stage]]);
+  $('#approval-activity').innerHTML=cur.log.map(x=>`<p>${x}</p>`).join(''); },
+ help(){ $('#your-release').textContent=`${ACCOUNTS[PERSONAS[who].acct].name} is on release ${ACCOUNTS[PERSONAS[who].acct].release_version}.`; }
+};
+function route(){
+ if(!location.hash) history.replaceState(null,'',location.pathname+location.search+'#/worklist');
+ const m=location.hash.match(/^#\/case\/([A-Z]{3,10}-\d{2})(?:\/(prior-dose\/results|prior-dose|compare|approval))?$/);
+ const view=m?(m[2]==='prior-dose/results'?'results':m[2]||'overview'):location.hash==='#/help'?'help':'worklist';
+ cur=m?getCase(m[1]):null; $('#case-head').hidden=!m;
+ $$('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===view));
+ $('#nav-worklist').classList.toggle('on',view!=='help');$('#nav-help').classList.toggle('on',view==='help');
+ if(m){$('#case-title').textContent='Case '+cur.id;$('#case-sub').textContent=`${cur.site}. Due ${cur.due.toLowerCase()}.`;$('#case-stage').className='tag '+(STAGE[cur.stage]||'');$('#case-stage').textContent=cur.stage;
+  $$('#case-tabs a').forEach(a=>{a.href='#'+base()+(a.dataset.t==='overview'?'':'/'+a.dataset.t);a.classList.toggle('on',a.dataset.t===(view==='results'?'prior-dose':view));});}
+ draw[view](); scrollTo(0,0);
+}
+const on=(id,ev,f)=>$(id).addEventListener(ev,f);
+on('#search-case','input',draw.worklist);on('#filter-status','change',draw.worklist);
+on('#btn-my-cases','click',()=>{mine=!mine;$('#btn-my-cases').setAttribute('aria-pressed',mine);$('#btn-my-cases').style.borderColor=mine?'#6D2FAE':'';draw.worklist();});
+on('#btn-refresh-worklist','click',()=>{draw.worklist();toast('Worklist is up to date');});
+on('#select-template','change',e=>{cur.template=e.target.value;able('#btn-continue-case',!!cur.template);});
+on('#chk-images-reviewed','change',e=>{cur.images=e.target.checked;});
+on('#btn-continue-case','click',()=>{if(isOff('#btn-continue-case')){$('#overview-msg').textContent='Case is not ready.';return;} if(cur.stage==='New')cur.stage='In planning';go(base()+'/prior-dose');});
+on('#btn-advanced-settings','click',()=>flip('#btn-advanced-settings','#advanced-panel'));
+on('#btn-manual-alignment','click',()=>flip('#btn-manual-alignment','#manual-panel'));
+on('#range-shift','input',e=>{$('#shift-value').textContent=e.target.value+' mm';});
+on('#btn-apply-alignment','click',()=>toast('Alignment applied'));
+on('#chk-include-prior','change',e=>{cur.include=e.target.checked;});
+let busy=false;
+on('#btn-run-check','click',()=>{ if(busy)return; busy=true;$('#run-status').textContent='Running check...';const c=cur;
+ setTimeout(()=>{busy=false;const result=c.include?'Complete':'Incomplete';c.runs.push(result);c.log.push(`Prior-dose check run ${c.runs.length}: ${result}`);
+  window.pendo&&pendo.track&&pendo.track('prior_dose_run',{case_id:c.id,run_number:c.runs.length,result});
+  if(cur===c)go(base()+'/prior-dose/results');},700);});
+on('#btn-back-to-setup','click',()=>go(base()+'/prior-dose'));
+on('#btn-accept-results','click',()=>{if(isOff('#btn-accept-results')){$('#result-msg').textContent='Results are not complete.';return;}go(base()+'/compare');});
+on('#btn-export-summary','click',()=>toast('Export is simulated. No file was created.'));
+for(const p of ['A','B']) on('#btn-choose-plan-'+p.toLowerCase(),'click',()=>{cur.plan=p;draw.compare();});
+on('#select-choice-reason','change',e=>{cur.reason=e.target.value;able('#btn-save-choice',cur.plan&&cur.reason);});
+on('#btn-save-choice','click',()=>{if(isOff('#btn-save-choice')){$('#compare-msg').textContent='Choice was not saved.';return;}cur.stage='Ready for review';cur.log.push(`Plan ${cur.plan} chosen: ${cur.reason}`);go(base()+'/approval');});
+on('#btn-open-checklist','click',()=>flip('#btn-open-checklist','#checklist-panel'));
+for(const i of ['#chk-prior-reviewed','#chk-plan-reviewed']) on(i,'change',()=>able('#btn-approve-plan',$('#chk-prior-reviewed').checked&&$('#chk-plan-reviewed').checked&&cur.stage!=='Approved'));
+on('#btn-approve-plan','click',()=>{if(isOff('#btn-approve-plan')){$('#approval-msg').textContent=cur.stage==='Approved'?'This plan is already approved.':'Plan cannot be approved yet.';return;}cur.stage='Approved';cur.log.push('Plan approved');route();toast('Plan approved');});
+on('#btn-return-plan','click',()=>{cur.stage='In planning';cur.log.push('Returned to planning');go(base());});
+on('#btn-reset-demo','click',()=>{reset();toast('Demo data reset');});
+$('#persona-select').innerHTML=Object.entries(PERSONAS).map(([k,p])=>`<option value="${k}">${p.role}, release ${ACCOUNTS[p.acct].release_version}</option>`).join('');
+const site=()=>{$('#site-label').textContent=ACCOUNTS[PERSONAS[who].acct].name;};
+on('#persona-select','change',e=>{who=e.target.value;site();pendo.identify(identity());route();});
+on('#main','change',()=>$$('.msg').forEach(m=>{m.textContent='';}));
+addEventListener('hashchange',route); site(); route();
+pendo.initialize(identity());
+}
+</script>
+</body>
+</html>

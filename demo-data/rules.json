@@ -1,0 +1,338 @@
+{
+  "pages": [
+    {
+      "name": "Worklist - Case List",
+      "rule": "//*/treatment-planning-demo#!/worklist"
+    },
+    {
+      "name": "Case - Overview",
+      "rule": "//*/treatment-planning-demo#!/case/*"
+    },
+    {
+      "name": "Prior Dose - Setup",
+      "rule": "//*/treatment-planning-demo#!/case/*/prior-dose"
+    },
+    {
+      "name": "Prior Dose - Results",
+      "rule": "//*/treatment-planning-demo#!/case/*/prior-dose/results"
+    },
+    {
+      "name": "Compare Plans - Comparison",
+      "rule": "//*/treatment-planning-demo#!/case/*/compare"
+    },
+    {
+      "name": "Approval - Review",
+      "rule": "//*/treatment-planning-demo#!/case/*/approval"
+    },
+    {
+      "name": "Help - Help and Releases",
+      "rule": "//*/treatment-planning-demo#!/help"
+    }
+  ],
+  "features": [
+    {
+      "key": "nav-worklist",
+      "name": "Header - Worklist",
+      "page": "*",
+      "rule": "#nav-worklist",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "nav-help",
+      "name": "Header - Help and Releases",
+      "page": "*",
+      "rule": "#nav-help",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "persona-select",
+      "name": "Header - Demo Persona Switcher",
+      "page": "*",
+      "rule": "#persona-select",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-refresh-worklist",
+      "name": "Worklist - Refresh",
+      "page": "/treatment-planning-demo#!/worklist",
+      "rule": "#btn-refresh-worklist",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "search-case",
+      "name": "Worklist - Find a Case",
+      "page": "/treatment-planning-demo#!/worklist",
+      "rule": "#search-case",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "filter-status",
+      "name": "Worklist - Status Filter",
+      "page": "/treatment-planning-demo#!/worklist",
+      "rule": "#filter-status",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-my-cases",
+      "name": "Worklist - Assigned to Me",
+      "page": "/treatment-planning-demo#!/worklist",
+      "rule": "#view-worklist button:contains(\"Assigned to me\")",
+      "source": "default",
+      "why": "text inside #view-worklist"
+    },
+    {
+      "key": "tab-overview",
+      "name": "Case Tabs - Overview Tab",
+      "page": "*",
+      "rule": "#tab-overview",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "tab-prior-dose",
+      "name": "Case Tabs - Prior Dose Tab",
+      "page": "*",
+      "rule": "#tab-prior-dose",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "tab-compare",
+      "name": "Case Tabs - Compare Plans Tab",
+      "page": "*",
+      "rule": "#tab-compare",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "tab-approval",
+      "name": "Case Tabs - Approval Tab",
+      "page": "*",
+      "rule": "#tab-approval",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "select-template",
+      "name": "Case Overview - Plan Template",
+      "page": "/treatment-planning-demo#!/case/{case}",
+      "rule": "#select-template",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "chk-images-reviewed",
+      "name": "Case Overview - Images Reviewed",
+      "page": "/treatment-planning-demo#!/case/{case}",
+      "rule": "#chk-images-reviewed",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-continue-case",
+      "name": "Case Overview - Continue to Prior Dose",
+      "page": "/treatment-planning-demo#!/case/{case}",
+      "rule": "#btn-continue-case",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "select-alignment",
+      "name": "Prior Dose - Alignment Method",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#select-alignment",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "select-detail",
+      "name": "Prior Dose - Calculation Detail",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#select-detail",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-advanced-settings",
+      "name": "Prior Dose - More Settings",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#btn-advanced-settings",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "chk-include-prior",
+      "name": "Prior Dose - Include Prior Course",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#chk-include-prior",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-manual-alignment",
+      "name": "Prior Dose - Manual Alignment (Legacy)",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#btn-manual-alignment",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "range-shift",
+      "name": "Prior Dose - Manual Alignment Shift",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#range-shift",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-apply-alignment",
+      "name": "Prior Dose - Apply Manual Alignment",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#btn-apply-alignment",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-run-check",
+      "name": "Prior Dose - Run Check",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+      "rule": "#btn-run-check",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-accept-results",
+      "name": "Prior Dose Results - Accept Results",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose/results",
+      "rule": "#btn-accept-results",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-back-to-setup",
+      "name": "Prior Dose Results - Back to Setup",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose/results",
+      "rule": "#btn-back-to-setup",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-export-summary",
+      "name": "Prior Dose Results - Export Summary",
+      "page": "/treatment-planning-demo#!/case/{case}/prior-dose/results",
+      "rule": "#btn-export-summary",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-choose-plan-a",
+      "name": "Compare Plans - Choose Plan A",
+      "page": "/treatment-planning-demo#!/case/{case}/compare",
+      "rule": "#btn-choose-plan-a",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-choose-plan-b",
+      "name": "Compare Plans - Choose Plan B",
+      "page": "/treatment-planning-demo#!/case/{case}/compare",
+      "rule": "#btn-choose-plan-b",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "select-choice-reason",
+      "name": "Compare Plans - Reason for Choice",
+      "page": "/treatment-planning-demo#!/case/{case}/compare",
+      "rule": "#select-choice-reason",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-save-choice",
+      "name": "Compare Plans - Save Choice",
+      "page": "/treatment-planning-demo#!/case/{case}/compare",
+      "rule": "#btn-save-choice",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-open-checklist",
+      "name": "Approval - Review Checklist",
+      "page": "/treatment-planning-demo#!/case/{case}/approval",
+      "rule": "#btn-open-checklist",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "chk-prior-reviewed",
+      "name": "Approval - Prior Dose Reviewed",
+      "page": "/treatment-planning-demo#!/case/{case}/approval",
+      "rule": "#chk-prior-reviewed",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "chk-plan-reviewed",
+      "name": "Approval - Plan Reviewed",
+      "page": "/treatment-planning-demo#!/case/{case}/approval",
+      "rule": "#chk-plan-reviewed",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-approve-plan",
+      "name": "Approval - Approve Plan",
+      "page": "/treatment-planning-demo#!/case/{case}/approval",
+      "rule": "#btn-approve-plan",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-return-plan",
+      "name": "Approval - Return to Planning",
+      "page": "/treatment-planning-demo#!/case/{case}/approval",
+      "rule": "#btn-return-plan",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "btn-reset-demo",
+      "name": "Help - Reset Demo Data",
+      "page": "/treatment-planning-demo#!/help",
+      "rule": "#btn-reset-demo",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "help-prior-dose",
+      "name": "Help - Article: Incomplete Results",
+      "page": "/treatment-planning-demo#!/help",
+      "rule": "#help-prior-dose",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "help-compare",
+      "name": "Help - Article: Saving a Choice",
+      "page": "/treatment-planning-demo#!/help",
+      "rule": "#help-compare",
+      "source": "default",
+      "why": "static id"
+    },
+    {
+      "key": "help-approval",
+      "name": "Help - Article: Approving a Plan",
+      "page": "/treatment-planning-demo#!/help",
+      "rule": "#help-approval",
+      "source": "default",
+      "why": "static id"
+    }
+  ]
+}

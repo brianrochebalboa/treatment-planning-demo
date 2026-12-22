@@ -1,0 +1,1632 @@
+{
+ "appBaseUrl": "http://brianrochebalboa.github.io",
+ "customAttribute": "data-pendo-id",
+ "pages": [
+  {
+   "name": "Worklist - Case List",
+   "path": "/treatment-planning-demo#!/worklist"
+  },
+  {
+   "name": "Case - Overview",
+   "path": "/treatment-planning-demo#!/case/{case}"
+  },
+  {
+   "name": "Prior Dose - Setup",
+   "path": "/treatment-planning-demo#!/case/{case}/prior-dose"
+  },
+  {
+   "name": "Prior Dose - Results",
+   "path": "/treatment-planning-demo#!/case/{case}/prior-dose/results"
+  },
+  {
+   "name": "Compare Plans - Comparison",
+   "path": "/treatment-planning-demo#!/case/{case}/compare"
+  },
+  {
+   "name": "Approval - Review",
+   "path": "/treatment-planning-demo#!/case/{case}/approval"
+  },
+  {
+   "name": "Help - Help and Releases",
+   "path": "/treatment-planning-demo#!/help"
+  }
+ ],
+ "elements": [
+  {
+   "key": "nav-worklist",
+   "name": "Header - Worklist",
+   "page": "*",
+   "tag": "a",
+   "id": "nav-worklist",
+   "text": "Worklist",
+   "attrs": {
+    "href": "#/worklist"
+   },
+   "ancestors": [
+    {
+     "tag": "nav",
+     "id": "nav-main",
+     "classes": []
+    },
+    {
+     "tag": "header",
+     "id": "app-header",
+     "classes": []
+    }
+   ],
+   "pendoId": "nav-worklist"
+  },
+  {
+   "key": "nav-help",
+   "name": "Header - Help and Releases",
+   "page": "*",
+   "tag": "a",
+   "id": "nav-help",
+   "text": "Help and releases",
+   "attrs": {
+    "href": "#/help"
+   },
+   "ancestors": [
+    {
+     "tag": "nav",
+     "id": "nav-main",
+     "classes": []
+    },
+    {
+     "tag": "header",
+     "id": "app-header",
+     "classes": []
+    }
+   ],
+   "pendoId": "nav-help"
+  },
+  {
+   "key": "persona-select",
+   "name": "Header - Demo Persona Switcher",
+   "page": "*",
+   "tag": "select",
+   "id": "persona-select",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "who"
+     ]
+    },
+    {
+     "tag": "header",
+     "id": "app-header",
+     "classes": []
+    }
+   ],
+   "pendoId": "persona-select"
+  },
+  {
+   "key": "btn-refresh-worklist",
+   "name": "Worklist - Refresh",
+   "page": "/treatment-planning-demo#!/worklist",
+   "tag": "button",
+   "id": "btn-refresh-worklist",
+   "classes": [
+    "btn"
+   ],
+   "text": "Refresh",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "top"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-worklist",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-refresh-worklist"
+  },
+  {
+   "key": "search-case",
+   "name": "Worklist - Find a Case",
+   "page": "/treatment-planning-demo#!/worklist",
+   "tag": "input",
+   "id": "search-case",
+   "attrs": {
+    "name": "search-case"
+   },
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "tools"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-worklist",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "search-case"
+  },
+  {
+   "key": "filter-status",
+   "name": "Worklist - Status Filter",
+   "page": "/treatment-planning-demo#!/worklist",
+   "tag": "select",
+   "id": "filter-status",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "tools"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-worklist",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "filter-status"
+  },
+  {
+   "key": "btn-my-cases",
+   "name": "Worklist - Assigned to Me",
+   "page": "/treatment-planning-demo#!/worklist",
+   "tag": "button",
+   "id": "btn-my-cases",
+   "classes": [
+    "btn"
+   ],
+   "text": "Assigned to me",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "tools"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-worklist",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-my-cases"
+  },
+  {
+   "key": "tab-overview",
+   "name": "Case Tabs - Overview Tab",
+   "page": "*",
+   "tag": "a",
+   "id": "tab-overview",
+   "text": "Overview",
+   "ancestors": [
+    {
+     "tag": "nav",
+     "id": "case-tabs",
+     "classes": [
+      "tabs"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "case-head",
+     "classes": []
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "tab-overview"
+  },
+  {
+   "key": "tab-prior-dose",
+   "name": "Case Tabs - Prior Dose Tab",
+   "page": "*",
+   "tag": "a",
+   "id": "tab-prior-dose",
+   "text": "Prior dose",
+   "ancestors": [
+    {
+     "tag": "nav",
+     "id": "case-tabs",
+     "classes": [
+      "tabs"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "case-head",
+     "classes": []
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "tab-prior-dose"
+  },
+  {
+   "key": "tab-compare",
+   "name": "Case Tabs - Compare Plans Tab",
+   "page": "*",
+   "tag": "a",
+   "id": "tab-compare",
+   "text": "Compare plans",
+   "ancestors": [
+    {
+     "tag": "nav",
+     "id": "case-tabs",
+     "classes": [
+      "tabs"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "case-head",
+     "classes": []
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "tab-compare"
+  },
+  {
+   "key": "tab-approval",
+   "name": "Case Tabs - Approval Tab",
+   "page": "*",
+   "tag": "a",
+   "id": "tab-approval",
+   "text": "Approval",
+   "ancestors": [
+    {
+     "tag": "nav",
+     "id": "case-tabs",
+     "classes": [
+      "tabs"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "case-head",
+     "classes": []
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "tab-approval"
+  },
+  {
+   "key": "select-template",
+   "name": "Case Overview - Plan Template",
+   "page": "/treatment-planning-demo#!/case/{case}",
+   "tag": "select",
+   "id": "select-template",
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "field"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-overview",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "select-template"
+  },
+  {
+   "key": "chk-images-reviewed",
+   "name": "Case Overview - Images Reviewed",
+   "page": "/treatment-planning-demo#!/case/{case}",
+   "tag": "input",
+   "id": "chk-images-reviewed",
+   "attrs": {
+    "name": "images-reviewed"
+   },
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "check"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-overview",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "chk-images-reviewed"
+  },
+  {
+   "key": "btn-continue-case",
+   "name": "Case Overview - Continue to Prior Dose",
+   "page": "/treatment-planning-demo#!/case/{case}",
+   "tag": "button",
+   "id": "btn-continue-case",
+   "classes": [
+    "btn",
+    "primary"
+   ],
+   "text": "Continue to prior dose",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-overview",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-continue-case"
+  },
+  {
+   "key": "select-alignment",
+   "name": "Prior Dose - Alignment Method",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "select",
+   "id": "select-alignment",
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "field"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "select-alignment"
+  },
+  {
+   "key": "select-detail",
+   "name": "Prior Dose - Calculation Detail",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "select",
+   "id": "select-detail",
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "field"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "select-detail"
+  },
+  {
+   "key": "btn-advanced-settings",
+   "name": "Prior Dose - More Settings",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "button",
+   "id": "btn-advanced-settings",
+   "text": "More settings",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "advanced-settings",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-advanced-settings"
+  },
+  {
+   "key": "chk-include-prior",
+   "name": "Prior Dose - Include Prior Course",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "input",
+   "id": "chk-include-prior",
+   "attrs": {
+    "name": "include-prior"
+   },
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "check"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "advanced-panel",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "advanced-settings",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "chk-include-prior"
+  },
+  {
+   "key": "btn-manual-alignment",
+   "name": "Prior Dose - Manual Alignment (Legacy)",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "button",
+   "id": "btn-manual-alignment",
+   "text": "Manual alignment (legacy tool)",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "manual-alignment",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-manual-alignment"
+  },
+  {
+   "key": "range-shift",
+   "name": "Prior Dose - Manual Alignment Shift",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "input",
+   "id": "range-shift",
+   "attrs": {
+    "name": "shift"
+   },
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "field"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "manual-panel",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "manual-alignment",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "range-shift"
+  },
+  {
+   "key": "btn-apply-alignment",
+   "name": "Prior Dose - Apply Manual Alignment",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "button",
+   "id": "btn-apply-alignment",
+   "classes": [
+    "btn"
+   ],
+   "text": "Apply alignment",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "manual-panel",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "manual-alignment",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-apply-alignment"
+  },
+  {
+   "key": "btn-run-check",
+   "name": "Prior Dose - Run Check",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose",
+   "tag": "button",
+   "id": "btn-run-check",
+   "classes": [
+    "btn",
+    "primary"
+   ],
+   "text": "Run check",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-prior-dose",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-run-check"
+  },
+  {
+   "key": "btn-accept-results",
+   "name": "Prior Dose Results - Accept Results",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose/results",
+   "tag": "button",
+   "id": "btn-accept-results",
+   "classes": [
+    "btn",
+    "primary"
+   ],
+   "text": "Accept and compare plans",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-results",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-accept-results"
+  },
+  {
+   "key": "btn-back-to-setup",
+   "name": "Prior Dose Results - Back to Setup",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose/results",
+   "tag": "button",
+   "id": "btn-back-to-setup",
+   "classes": [
+    "btn"
+   ],
+   "text": "Back to setup",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-results",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-back-to-setup"
+  },
+  {
+   "key": "btn-export-summary",
+   "name": "Prior Dose Results - Export Summary",
+   "page": "/treatment-planning-demo#!/case/{case}/prior-dose/results",
+   "tag": "button",
+   "id": "btn-export-summary",
+   "classes": [
+    "btn"
+   ],
+   "text": "Export summary",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-results",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-export-summary"
+  },
+  {
+   "key": "btn-choose-plan-a",
+   "name": "Compare Plans - Choose Plan A",
+   "page": "/treatment-planning-demo#!/case/{case}/compare",
+   "tag": "button",
+   "id": "btn-choose-plan-a",
+   "classes": [
+    "btn"
+   ],
+   "text": "Choose plan A",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "plan-a",
+     "classes": [
+      "card",
+      "plan"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "half"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-compare",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-choose-plan-a"
+  },
+  {
+   "key": "btn-choose-plan-b",
+   "name": "Compare Plans - Choose Plan B",
+   "page": "/treatment-planning-demo#!/case/{case}/compare",
+   "tag": "button",
+   "id": "btn-choose-plan-b",
+   "classes": [
+    "btn"
+   ],
+   "text": "Choose plan B",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "plan-b",
+     "classes": [
+      "card",
+      "plan"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "half"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-compare",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-choose-plan-b"
+  },
+  {
+   "key": "select-choice-reason",
+   "name": "Compare Plans - Reason for Choice",
+   "page": "/treatment-planning-demo#!/case/{case}/compare",
+   "tag": "select",
+   "id": "select-choice-reason",
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "field"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-compare",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "select-choice-reason"
+  },
+  {
+   "key": "btn-save-choice",
+   "name": "Compare Plans - Save Choice",
+   "page": "/treatment-planning-demo#!/case/{case}/compare",
+   "tag": "button",
+   "id": "btn-save-choice",
+   "classes": [
+    "btn",
+    "primary"
+   ],
+   "text": "Save choice",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-compare",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-save-choice"
+  },
+  {
+   "key": "btn-open-checklist",
+   "name": "Approval - Review Checklist",
+   "page": "/treatment-planning-demo#!/case/{case}/approval",
+   "tag": "button",
+   "id": "btn-open-checklist",
+   "text": "Review checklist",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "approval-checklist",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-approval",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-open-checklist"
+  },
+  {
+   "key": "chk-prior-reviewed",
+   "name": "Approval - Prior Dose Reviewed",
+   "page": "/treatment-planning-demo#!/case/{case}/approval",
+   "tag": "input",
+   "id": "chk-prior-reviewed",
+   "attrs": {
+    "name": "prior-reviewed"
+   },
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "check"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "checklist-panel",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "approval-checklist",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-approval",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "chk-prior-reviewed"
+  },
+  {
+   "key": "chk-plan-reviewed",
+   "name": "Approval - Plan Reviewed",
+   "page": "/treatment-planning-demo#!/case/{case}/approval",
+   "tag": "input",
+   "id": "chk-plan-reviewed",
+   "attrs": {
+    "name": "plan-reviewed"
+   },
+   "ancestors": [
+    {
+     "tag": "label",
+     "id": "",
+     "classes": [
+      "check"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "checklist-panel",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "approval-checklist",
+     "classes": [
+      "fold"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-approval",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "chk-plan-reviewed"
+  },
+  {
+   "key": "btn-approve-plan",
+   "name": "Approval - Approve Plan",
+   "page": "/treatment-planning-demo#!/case/{case}/approval",
+   "tag": "button",
+   "id": "btn-approve-plan",
+   "classes": [
+    "btn",
+    "primary"
+   ],
+   "text": "Approve plan",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-approval",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-approve-plan"
+  },
+  {
+   "key": "btn-return-plan",
+   "name": "Approval - Return to Planning",
+   "page": "/treatment-planning-demo#!/case/{case}/approval",
+   "tag": "button",
+   "id": "btn-return-plan",
+   "classes": [
+    "btn"
+   ],
+   "text": "Return to planning",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "acts"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "cols"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-approval",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-return-plan"
+  },
+  {
+   "key": "btn-reset-demo",
+   "name": "Help - Reset Demo Data",
+   "page": "/treatment-planning-demo#!/help",
+   "tag": "button",
+   "id": "btn-reset-demo",
+   "classes": [
+    "btn"
+   ],
+   "text": "Reset demo data",
+   "ancestors": [
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "top"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-help",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "btn-reset-demo"
+  },
+  {
+   "key": "help-prior-dose",
+   "name": "Help - Article: Incomplete Results",
+   "page": "/treatment-planning-demo#!/help",
+   "tag": "summary",
+   "id": "help-prior-dose",
+   "text": "Why is my prior-dose result incomplete?",
+   "ancestors": [
+    {
+     "tag": "details",
+     "id": "",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "half"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-help",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "help-prior-dose"
+  },
+  {
+   "key": "help-compare",
+   "name": "Help - Article: Saving a Choice",
+   "page": "/treatment-planning-demo#!/help",
+   "tag": "summary",
+   "id": "help-compare",
+   "text": "Saving a plan choice",
+   "ancestors": [
+    {
+     "tag": "details",
+     "id": "",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "half"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-help",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "help-compare"
+  },
+  {
+   "key": "help-approval",
+   "name": "Help - Article: Approving a Plan",
+   "page": "/treatment-planning-demo#!/help",
+   "tag": "summary",
+   "id": "help-approval",
+   "text": "Approving a plan",
+   "ancestors": [
+    {
+     "tag": "details",
+     "id": "",
+     "classes": []
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "card"
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "",
+     "classes": [
+      "half"
+     ]
+    },
+    {
+     "tag": "section",
+     "id": "view-help",
+     "classes": [
+      "view"
+     ]
+    },
+    {
+     "tag": "main",
+     "id": "main",
+     "classes": []
+    }
+   ],
+   "pendoId": "help-approval"
+  }
+ ],
+ "trackEvents": [
+  {
+   "name": "prior_dose_run",
+   "props": [
+    "case_id",
+    "run_number",
+    "result"
+   ]
+  }
+ ]
+}
